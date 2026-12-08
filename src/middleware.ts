@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GA_CONNECT_SOURCES } from "@/lib/analytics";
+import { GOOGLE_SIGN_IN_CSP } from "@/lib/googleSignIn";
 import { LOCALE_HEADER, localeOfPath } from "@/lib/locales";
 import { DEPLOYMENT_HOST_SUFFIX, isIndexablePath } from "@/lib/site";
 import { loginUrlFor, needsSignIn } from "@/lib/safePath";
@@ -46,7 +47,12 @@ function buildCsp(nonce: string): string {
 
   // Google Analytics reports to these. Its script needs no entry of its own:
   // it is added by our code, which 'strict-dynamic' covers.
-  const connect = new Set<string>(["'self'", ...DERIV_SOCKETS, ...GA_CONNECT_SOURCES]);
+  const connect = new Set<string>([
+    "'self'",
+    ...DERIV_SOCKETS,
+    ...GA_CONNECT_SOURCES,
+    ...GOOGLE_SIGN_IN_CSP.connect,
+  ]);
   const api = origin(process.env.NEXT_PUBLIC_API_URL);
   const ws = origin(process.env.NEXT_PUBLIC_WS_URL);
   const derivWs = origin(process.env.NEXT_PUBLIC_DERIV_WS_URL);
@@ -63,7 +69,7 @@ function buildCsp(nonce: string): string {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     // Inline styles are everywhere (style attributes, chart canvases, toasts).
     // Style injection cannot run code, so this is the accepted trade.
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'unsafe-inline' ${GOOGLE_SIGN_IN_CSP.style.join(" ")}`,
     // https: because a blog cover may be hosted anywhere; an image cannot
     // execute.
     "img-src 'self' data: blob: https:",
@@ -72,7 +78,8 @@ function buildCsp(nonce: string): string {
     "media-src 'self'",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
-    "frame-src 'none'",
+    // Google draws its sign-in button and window in frames of its own.
+    `frame-src ${GOOGLE_SIGN_IN_CSP.frame.join(" ")}`,
     // Nobody may frame the app: a framed trading page is a clickjacking page.
     "frame-ancestors 'none'",
     "object-src 'none'",

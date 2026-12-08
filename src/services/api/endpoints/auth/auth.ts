@@ -473,7 +473,9 @@ export const useResendOtp = <TError = ErrorType<ValidationErrorResponse | Error>
     /**
  * Verifies a provider credential, links it to a primary account (or
 creates a passwordless one), and returns a token pair + refresh cookie.
-First-time social users skip OTP and land on the dashboard.
+A Google account must carry a verified email. When the account has
+Email 2FA on, the answer is 202 with a pending token, exactly as for
+password login, and the client finishes at /auth/login/verify-2fa.
 
  * @summary Social sign-in (Google / Apple / Facebook)
  */
@@ -484,7 +486,7 @@ export const oauthLogin = (
 ) => {
       
       
-      return customInstance<TokenPair>(
+      return customInstance<TokenPair | LoginRequires2FAResponse>(
       {url: `/api/v1/auth/oauth/${provider}`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: oAuthLoginRequest, signal
