@@ -112,7 +112,10 @@ export function GoogleSignInButton({ mode, onSignedIn, onSecondFactor }: Props) 
 
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div ref={slot} className="flex h-11 w-full justify-center" />
+      {/* Light on purpose: the page is color-scheme dark and Google's frame is
+          not, and Chrome paints an opaque white backdrop behind a frame whose
+          scheme differs from its parent's. */}
+      <div ref={slot} className="flex h-11 w-full justify-center" style={{ colorScheme: "light" }} />
       {oauth.isPending && <p className="text-xs text-zinc-500">Signing you in…</p>}
     </div>
   );
