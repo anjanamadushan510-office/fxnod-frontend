@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { ThemeProvider, useTheme } from "next-themes";
 
 import { Analytics } from "@/components/analytics/Analytics";
+import { PageViewReporter } from "@/components/analytics/PageViewReporter";
 import { captureReferralCode } from "@/lib/referral";
 import { useAuthStore } from "@/stores/authStore";
 import { MaintenanceBanner } from "@/components/layout/MaintenanceBanner";
@@ -68,6 +69,7 @@ export function Providers({
         <MaintenanceBanner />
         {children}
       <Analytics />
+      <PageViewReporter />
       {/* App-wide toast portal (trade results, Deriv linking, …). */}
       <ThemedToaster />
       {/* Dev-only: the devtools entry self-excludes from production bundles,
