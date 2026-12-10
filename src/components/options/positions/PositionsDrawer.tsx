@@ -63,8 +63,15 @@ export function PositionsDrawer({ open, onClose, socketStatus }: PositionsDrawer
         toast.success("Sell order accepted");
       },
       onError: (e: any) => {
+        const body = e?.response?.data;
+        // Sell pressed as the contract settled: its result is on its way,
+        // nothing failed.
+        if (body?.code === "contract_closed") {
+          toast.info("Contract already closed", { description: body.detail });
+          return;
+        }
         toast.error("Sell failed", {
-          description: e?.response?.data?.detail || "Could not sell position",
+          description: body?.detail || "Could not sell position",
         });
       },
     },
