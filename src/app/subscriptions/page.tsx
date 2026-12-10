@@ -139,6 +139,16 @@ export default function SubscriptionsPage() {
                 >
                   Plans
                 </button>
+                {!tool.access.active && !tool.access.allowed ? (
+                  // Access has ended: activating would be refused by the
+                  // server, so the only useful step is choosing a plan.
+                  <button
+                    onClick={() => setPlan(tool.id)}
+                    className="rounded-xl border border-line px-4 py-2 text-sm text-ink-2"
+                  >
+                    Renew
+                  </button>
+                ) : (
                 <button
                   disabled={activation.isPending}
                   onClick={async () => {
@@ -158,6 +168,7 @@ export default function SubscriptionsPage() {
                 >
                   {tool.access.active ? "Deactivate" : "Activate"}
                 </button>
+                )}
               </div>
             </article>
           ))}
