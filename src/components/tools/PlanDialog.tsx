@@ -15,10 +15,11 @@ import type { Route } from "next";
 import {
   commerce,
   commerceError,
+  isPositiveAmount,
   money,
   term,
   type Catalog,
-  type Offer,
+  type CatalogOffer,
   type Quote,
 } from "@/services/commerce";
 import { getGetWalletBalanceQueryKey } from "@/services/api/endpoints/wallet/wallet";
@@ -43,7 +44,7 @@ export function PlanDialog({
           (id) => catalog.tiers.find((t) => t.id === id)?.tool_id === toolId,
         ),
   );
-  const [selected, setSelected] = useState<Offer | undefined>(offers[0]);
+  const [selected, setSelected] = useState<CatalogOffer | undefined>(offers[0]);
   const initialOffer = offers.find((offer) => offer.months === 1) ?? offers[0];
   const [period, setPeriod] = useState(initialOffer ? term(initialOffer) : "");
   const periods = [...new Set(offers.map(term))];
@@ -62,7 +63,7 @@ export function PlanDialog({
     return () => clearInterval(timer);
   }, [quote]);
   async function review(offer = selected) {
-    if (!offer || busy) return;
+    if (!offer || busy || offer.available === false) return;
     setSelected(offer);
     setBusy(true);
     setError("");
@@ -74,8 +75,10 @@ export function PlanDialog({
       setBusy(false);
     }
   }
+  // Read defensively: a page can load before the API that sends these fields.
+  const shortfall = !!quote?.shortfall && isPositiveAmount(quote.shortfall);
   async function pay() {
-    if (!quote || busy || expired) return;
+    if (!quote || busy || expired || shortfall) return;
     setBusy(true);
     setError("");
     try {
@@ -245,17 +248,24 @@ export function PlanDialog({
                             </p>
                           )}
                         </div>
+                        {offer.available === false && offer.unavailable_reason && (
+                          <p className="mt-4 text-xs leading-5 text-ink-3">
+                            {offer.unavailable_reason}
+                          </p>
+                        )}
                         <button
-                          disabled={busy}
+                          disabled={busy || offer.available === false}
                           onClick={() => void review(offer)}
                           className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-action text-sm font-semibold text-action-ink disabled:opacity-50"
                         >
                           {busy && selected?.id === offer.id && (
                             <Loader2 className="h-4 w-4 animate-spin" />
                           )}
-                          {Number(offer.price) === 0
-                            ? "Activate $0 package"
-                            : "Get plan"}
+                          {offer.available === false
+                            ? "Not available"
+                            : Number(offer.price) === 0
+                              ? "Activate $0 package"
+                              : "Get plan"}
                         </button>
                         <ul className="mt-5 space-y-3 border-t border-line pt-4 text-sm text-ink-2">
                           {offer.tier_ids.map((id) => {
@@ -344,8 +354,27 @@ export function PlanDialog({
                       ? "Quote expired. Go back to refresh the price."
                       : "This quote is valid for 10 minutes. Payment is taken only when you confirm."}
                   </p>
+                  {shortfall && (
+                    <div
+                      role="status"
+                      className="rounded-xl border border-line bg-surface-2 p-4 text-sm text-ink-2"
+                    >
+                      Your wallet holds{" "}
+                      {money(quote.wallet_balance, quote.currency)}. Add{" "}
+                      <span className="font-semibold text-ink">
+                        {money(quote.shortfall, quote.currency)}
+                      </span>{" "}
+                      to pay for this plan.
+                      <Link
+                        href={"/wallet" as Route}
+                        className="mt-3 flex h-11 items-center justify-center rounded-xl bg-action font-semibold text-action-ink"
+                      >
+                        Add funds to wallet
+                      </Link>
+                    </div>
+                  )}
                   <button
-                    disabled={busy || expired}
+                    disabled={busy || expired || shortfall}
                     onClick={pay}
                     className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-action font-semibold text-action-ink disabled:opacity-50"
                   >
@@ -354,7 +383,7 @@ export function PlanDialog({
                       ? "Processing…"
                       : `Confirm · ${money(quote.total, quote.currency)}`}
                   </button>
-                  {Number(quote.total) > 0 && (
+                  {Number(quote.total) > 0 && !shortfall && (
                     <Link
                       href={"/wallet" as Route}
                       className="block text-center text-sm text-ink-2 underline"

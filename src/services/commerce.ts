@@ -52,12 +52,18 @@ export interface Offer {
   featured: boolean;
   sort_order: number;
 }
+/** An offer as the catalog lists it for the signed-in customer. The server
+ * decides `available` with the same rules checkout applies. */
+export interface CatalogOffer extends Offer {
+  available: boolean;
+  unavailable_reason: string | null;
+}
 export interface Catalog {
   activation_configured: boolean;
   currency: string;
   tools: CommerceTool[];
   tiers: Tier[];
-  offers: Offer[];
+  offers: CatalogOffer[];
 }
 export interface Quote {
   id: string;
@@ -68,6 +74,9 @@ export interface Quote {
   currency: string;
   coupon_code: string | null;
   expires_at: string;
+  wallet_balance: string;
+  /** What the wallet lacks for this quote; "0" when it is enough. */
+  shortfall: string;
 }
 export interface Receipt {
   id: string;
@@ -171,6 +180,11 @@ export function term(offer: Offer): string {
 }
 export function money(value: string, currency = "USDT") {
   return `${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 8 })} ${currency}`;
+}
+/** True when a decimal string from the API is above zero. Read as text, so a
+ * money amount is never turned into a float. */
+export function isPositiveAmount(value: string): boolean {
+  return !value.trim().startsWith("-") && /[1-9]/.test(value);
 }
 export function commerceError(error: unknown): string {
   const detail = (error as { response?: { data?: { detail?: unknown } } })
