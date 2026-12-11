@@ -12,6 +12,7 @@ import {
 } from "@/services/api/endpoints/trading/trading";
 import { derivStatusKey } from "@/hooks/useDerivStatus";
 import { derivApi, type DerivAccount } from "@/services/tradingApi";
+import { safeInternalPath } from "@/lib/safePath";
 
 /** sessionStorage key written by whoever calls derivApi.authorize() before redirect. */
 export const DERIV_STATE_KEY = "deriv_link_state";
@@ -182,7 +183,7 @@ export function CallbackInner() {
       // chosen here from that row — the request carries no token.
       await linkMutation.mutateAsync({ data: { deriv_account_id: account.account } });
 
-      // Return the user to wherever they started the flow (default: Trade Pilot).
+      // Back into the tool the link was started from, else to Active Tools.
       const returnTo = safeReturnPath(sessionStorage.getItem(DERIV_RETURN_TO_KEY));
       clearOAuthSession();
       // Refresh the shared link-status cache so the TopBar control + the order
@@ -252,19 +253,34 @@ export function CallbackInner() {
   );
 }
 
+/** Where a finished link lands unless it was started from inside a tool. */
+const AFTER_LINK_PATH = "/subscriptions";
+
+/** Pages that belong to a tool; a link started there goes back to them. */
+const TOOL_PREFIXES = ["/dbot", "/autohub", "/options"] as const;
+
+function isToolPath(path: string): boolean {
+  const pathname = path.split(/[?#]/, 1)[0];
+  return TOOL_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
 /**
- * Guard against open redirects and loops: only allow same-origin in-app paths,
- * and never bounce back to the callback page itself.
+ * Where to go once the link is done.
+ *
+ * Someone who linked from inside a tool (a bot's setup, Trade Pilot) goes
+ * back to it, mid-task. Anyone else (Connected Accounts, Home, the top bar)
+ * goes to Active Tools: of the users who linked Deriv, few went on to start
+ * anything, and the page they were returned to offered nothing to start.
+ *
+ * The stored path is only accepted as a same-origin in-app path, and never
+ * the callback page itself.
  */
 function safeReturnPath(raw: string | null): Route {
-  // The fallback is the trading page itself, not the `/options` platform
-  // picker: someone who has just finished linking a Deriv account came here to
-  // trade, and bouncing them to a chooser makes them pick again.
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
-    return "/options/dtrader" as Route;
+  const path = safeInternalPath(raw);
+  if (!path || path.startsWith("/deriv/callback") || !isToolPath(path)) {
+    return AFTER_LINK_PATH as Route;
   }
-  if (raw.startsWith("/deriv/callback")) return "/options/dtrader" as Route;
-  return raw as Route;
+  return path as Route;
 }
 
 // ─── Layout shell ────────────────────────────────────────────────────────────
