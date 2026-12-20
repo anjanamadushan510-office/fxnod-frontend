@@ -11,6 +11,7 @@ import { DashboardFavourites } from "@/components/home/DashboardFavourites";
 import { useAuthStore } from "@/stores/authStore";
 import { DashboardActivity } from "@/components/home/DashboardActivity";
 import { trackDashboardView } from "@/lib/analytics";
+import { FirstDemoRunCard } from "@/components/home/FirstDemoRunCard";
 
 export default function HomePage() {
   const router = useRouter();
@@ -44,6 +45,7 @@ export default function HomePage() {
             <span className="sm:hidden">Explore</span><span className="hidden sm:inline">Explore packages</span>
           </Link>
         </header>
+        <FirstDemoRunCard />
         <DashboardMetrics
           onTopUp={() => setShowDepositModal(true)}
           onSend={() => router.push("/transfer")}

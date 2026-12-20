@@ -162,3 +162,8 @@ export function trackDerivPrompt(
   const section = `/${path.split("/").filter(Boolean)[0] ?? ""}`;
   track(`deriv_prompt_${action}`, { prompt_source: source, page_section: section });
 }
+
+/** Home's "Run your first demo bot" card was followed to its bot. */
+export function trackFirstRunCard(): void {
+  track("first_run_card_click");
+}

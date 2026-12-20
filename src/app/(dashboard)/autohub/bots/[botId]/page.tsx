@@ -35,6 +35,7 @@ import { useBotFavourites } from "@/hooks/useBotFavourites";
 import { FavouriteButton } from "@/components/autohub/FavouriteButton";
 import { cn } from "@/lib/cn";
 import { trackAutoHubStart } from "@/lib/analytics";
+import { FIRST_RUN_PARAM } from "@/components/home/FirstDemoRunCard";
 import { parseApiError } from "@/lib/apiError";
 import {
   getListAutoHubRunsQueryKey,
@@ -192,6 +193,7 @@ function BotSetup({ bot }: { bot: AutoHubBot }) {
   const searchParams = useSearchParams();
   const sourceId = searchParams.get("from_run");
   const resumeSetup = searchParams.get("resume_setup") === "1";
+  const firstRun = searchParams.get(FIRST_RUN_PARAM) === "1";
   const validSourceId =
     !!sourceId &&
     /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
@@ -284,6 +286,29 @@ function BotSetup({ bot }: { bot: AutoHubBot }) {
     deriv.isLoading,
     deriv.currency,
   ]);
+
+  // From Home's "Run your first demo bot": fill in a market and the smallest
+  // plan, on a demo account only, and only where the user has chosen nothing.
+  // A plan is otherwise never chosen for the user (see freshDraft); on demo
+  // money the choice costs nothing, and they still review it and press Start.
+  const prefilled = useRef(false);
+  const [prefillNote, setPrefillNote] = useState(false);
+  useEffect(() => {
+    if (!firstRun || !restored || prefilled.current) return;
+    if (deriv.isLoading || !deriv.linked || !deriv.isVirtual) return;
+    prefilled.current = true;
+    if (draft.preset !== "" || draft.symbols.length > 0) return;
+    const plan = bot.presets[0];
+    const market = (bot.allowed_symbols.length > 0 ? bot.allowed_symbols : bot.suggested_symbols)
+      .find((symbol) => !bot.excluded_symbols.includes(symbol));
+    if (!plan && !market) return;
+    setDraft((current) => ({
+      ...current,
+      preset: plan ? plan.id : current.preset,
+      symbols: market ? [market] : current.symbols,
+    }));
+    setPrefillNote(true);
+  }, [firstRun, restored, deriv.isLoading, deriv.linked, deriv.isVirtual, draft.preset, draft.symbols.length, bot]);
 
   useEffect(() => {
     if (!restored || !userId) return;
@@ -578,6 +603,12 @@ function BotSetup({ bot }: { bot: AutoHubBot }) {
           {bot.description}
         </p>
       </header>
+
+      {prefillNote && (
+        <p role="status" className="mb-4 rounded-lg border border-action-line bg-surface px-4 py-3 text-sm text-ink-2">
+          For your first demo run we picked a market and the smallest plan. Check them below, then press Start. You can change either.
+        </p>
+      )}
 
       {!deriv.isLoading && !deriv.linked && (
         <div className="mb-6">
