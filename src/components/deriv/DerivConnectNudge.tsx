@@ -99,9 +99,11 @@ export function DerivConnectNudge() {
 
   if (!open) return null;
 
+  // Below `sm` a bottom sheet: actions sit in thumb reach and nothing needs a
+  // reach to the top corner. From `sm` up, a centred dialog.
   return (
     <div
-      className="fixed inset-0 z-[90] grid place-items-center bg-black/50 p-3 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center sm:p-4 sm:backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Connect your Deriv account"
@@ -109,17 +111,23 @@ export function DerivConnectNudge() {
         if (e.target === e.currentTarget) dismiss();
       }}
     >
-      <div className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto rounded-2xl shadow-2xl">
+      <div className="sheet-up relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-surface shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:max-w-2xl sm:rounded-2xl sm:bg-transparent">
+        <div className="flex justify-center pt-2 sm:hidden" aria-hidden>
+          <span className="h-1 w-10 rounded-full bg-line" />
+        </div>
         <button
           ref={closeRef}
           type="button"
           onClick={dismiss}
           aria-label="Not now"
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-surface-2 text-ink-2 hover:text-ink"
+          className="absolute right-2 top-3 z-10 grid h-11 w-11 place-items-center rounded-full text-ink-2 hover:text-ink sm:right-3 sm:top-3 sm:h-10 sm:w-10 sm:coarse:h-11 sm:coarse:w-11 sm:border sm:border-line sm:bg-surface-2"
         >
-          <X size={18} />
+          <X size={20} />
         </button>
-        <DerivConnectPrompt source="popup" />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <DerivConnectPrompt source="popup" />
+          <div className="pb-safe sm:hidden" />
+        </div>
       </div>
     </div>
   );
