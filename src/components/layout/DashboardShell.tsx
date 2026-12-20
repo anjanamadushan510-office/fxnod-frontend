@@ -7,6 +7,7 @@ import { TopNav } from "./TopNav";
 import { Sidebar } from "./Sidebar";
 import { ScrollProgressButton } from "./ScrollProgressButton";
 import { AuthGate } from "@/components/auth/AuthGate";
+import { DerivConnectNudge } from "@/components/deriv/DerivConnectNudge";
 import { useAuthStore } from "@/stores/authStore";
 
 /**
@@ -84,6 +85,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <ScrollProgressButton pathname={pathname} />
         )}
       </div>
+      <DerivConnectNudge />
     </div>
   );
 }

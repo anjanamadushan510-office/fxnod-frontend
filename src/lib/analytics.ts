@@ -146,3 +146,19 @@ export function trackDbotStart(isVirtual: boolean, strategyId: string, source: "
 export function trackAutoHubStart(isVirtual: boolean, botId: string): void {
   track(`autohub_start_${accountSuffix(isVirtual)}`, { bot_id: botId });
 }
+
+export type DerivPromptSource = "popup" | "inline";
+
+/**
+ * The connect-Deriv ask: shown and dismissed (the popup only), and which of its
+ * two choices was taken. Only the first path segment is sent ("/dbot"), never a
+ * run or bot id.
+ */
+export function trackDerivPrompt(
+  action: "shown" | "dismissed" | "connect" | "signup",
+  path: string,
+  source: DerivPromptSource,
+): void {
+  const section = `/${path.split("/").filter(Boolean)[0] ?? ""}`;
+  track(`deriv_prompt_${action}`, { prompt_source: source, page_section: section });
+}
