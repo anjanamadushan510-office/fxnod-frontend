@@ -14,9 +14,6 @@ import { trackDerivPrompt } from "@/lib/analytics";
  */
 const PROMPT_PREFIXES = ["/home", "/dbot", "/autohub", "/tools", "/subscriptions"];
 
-/** These draw DerivConnectPrompt at the top of the page already. */
-const INLINE_PROMPT_PREFIXES = ["/autohub/bots/"];
-
 /** Long enough to see the page first, short enough to come before they give up. */
 const SHOW_AFTER_MS = 8_000;
 
@@ -58,8 +55,7 @@ export function DerivConnectNudge() {
   const eligible =
     !deriv.isLoading &&
     !deriv.linked &&
-    PROMPT_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)) &&
-    !INLINE_PROMPT_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+    PROMPT_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
   useEffect(() => {
     if (!eligible || open || dismissedThisSession()) return;
