@@ -12,6 +12,7 @@ import {
   commerce,
   commerceError,
   money,
+  plansAreOff,
   type CommerceTool,
 } from "@/services/commerce";
 import { useAuthStore } from "@/stores/authStore";
@@ -44,6 +45,7 @@ export default function SubscriptionsPage() {
         </button>
       </div>
     );
+  const plansOff = plansAreOff(data);
   const active = data.tools.filter((t) => t.access.active);
   const owned = data.tools.filter((t) => t.access.owned);
   return (
@@ -52,7 +54,9 @@ export default function SubscriptionsPage() {
         <div>
           <h1 className="text-xl font-semibold sm:text-2xl">Active tools & plans</h1>
           <p className="mt-1 text-sm text-ink-2">
-            Your access, renewal dates and purchase history in one place.
+            {plansOff
+              ? "Every available tool is open right now. No plan needed."
+              : "Your access, renewal dates and purchase history in one place."}
           </p>
         </div>
         <Link
@@ -69,8 +73,13 @@ export default function SubscriptionsPage() {
           ["Paid plans", owned.length],
           [
             "Lifetime plans",
-            owned.filter((t) => !t.access.renewal_due && !t.access.expires_at)
-              .length,
+            // Open access has no end date either, but nobody bought it.
+            owned.filter(
+              (t) =>
+                !t.access.renewal_due &&
+                !t.access.expires_at &&
+                t.access.source !== "open",
+            ).length,
           ],
         ].map(([label, value]) => (
           <div
@@ -100,7 +109,9 @@ export default function SubscriptionsPage() {
                 <div className="flex-1">
                   <h2 className="font-semibold">{tool.name}</h2>
                   <p className="text-xs text-ink-3">
-                    {tool.access.tier_name ?? "No active"} plan
+                    {tool.access.source === "open"
+                      ? "No plan needed"
+                      : `${tool.access.tier_name ?? "No active"} plan`}
                     {tool.access.renewal_due ? " · Access expired" : ""}
                   </p>
                 </div>
@@ -120,6 +131,8 @@ export default function SubscriptionsPage() {
                   ? `Access until ${new Date(tool.access.expires_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`
                   : tool.access.source === "free"
                     ? "Plan activation required"
+                    : tool.access.source === "open"
+                      ? "Open while plans are turned off"
                     : tool.access.allowed
                       ? "Lifetime access"
                       : "Access expired"}
@@ -133,12 +146,14 @@ export default function SubscriptionsPage() {
                     Open tool
                   </Link>
                 )}
-                <button
-                  onClick={() => setPlan(tool.id)}
-                  className="rounded-xl border border-line px-4 py-2 text-sm"
-                >
-                  Plans
-                </button>
+                {!plansOff && (
+                  <button
+                    onClick={() => setPlan(tool.id)}
+                    className="rounded-xl border border-line px-4 py-2 text-sm"
+                  >
+                    Plans
+                  </button>
+                )}
                 {!tool.access.active && !tool.access.allowed ? (
                   // Access has ended: activating would be refused by the
                   // server, so the only useful step is choosing a plan.

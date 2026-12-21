@@ -21,6 +21,7 @@ import { useCommerce, useToolActivation } from "@/hooks/useCommerce";
 import {
   commerceError,
   money,
+  plansAreOff,
   term,
   type CommerceTool,
   type Catalog,
@@ -39,7 +40,7 @@ function cardTool(tool: CommerceTool, catalog: Catalog): FxnodTool {
 export default function ToolsPage() {
   const { data, isLoading, isError, refetch } = useCommerce();
   const activation = useToolActivation();
-  const [filter, setFilter] = useState("all");
+  const [chosenFilter, setFilter] = useState("all");
   const [view, setView] = useState<ToolCardView>("grid");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{
@@ -70,6 +71,9 @@ export default function ToolsPage() {
         </button>
       </div>
     );
+  const plansOff = plansAreOff(data);
+  // The filters sort by price, so there is nothing to filter without plans.
+  const filter = plansOff ? "all" : chosenFilter;
   const bundles = data.offers.filter((o) => o.tier_ids.length > 1);
   const tools = data.tools.filter((tool) => {
     const tiers = data.tiers.filter((t) => t.tool_id === tool.id);
@@ -97,7 +101,9 @@ export default function ToolsPage() {
         <div>
           <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Discover tools</h1>
           <p className="mt-1 text-sm text-ink-2">
-            Compare packages, features and access periods for every tool.
+            {plansOff
+              ? "Every available tool is open right now. No plan needed."
+              : "Compare packages, features and access periods for every tool."}
           </p>
         </div>
         <Link
@@ -121,26 +127,28 @@ export default function ToolsPage() {
           />
         </label>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="no-scrollbar flex min-w-0 flex-1 overflow-x-auto rounded-lg border border-line bg-surface p-0.5">
-            {[
-              ["all", "All tools"],
-              ["zero", "$0 offers"],
-              ["pro", "Plans"],
-              ["bundles", "Bundles"],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
-                className={cn(
-                  "min-h-11 shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap sm:min-h-9",
-                  filter === key ? "bg-action text-action-ink" : "text-ink-3",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          {!plansOff && (
+            <div className="no-scrollbar flex min-w-0 flex-1 overflow-x-auto rounded-lg border border-line bg-surface p-0.5">
+              {[
+                ["all", "All tools"],
+                ["zero", "$0 offers"],
+                ["pro", "Plans"],
+                ["bundles", "Bundles"],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  aria-pressed={filter === key}
+                  onClick={() => setFilter(key)}
+                  className={cn(
+                    "min-h-11 shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap sm:min-h-9",
+                    filter === key ? "bg-action text-action-ink" : "text-ink-3",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="flex self-end rounded-lg border border-line bg-surface p-0.5">
             {(["grid", "list"] as const).map((v) => (
               <button
@@ -196,7 +204,9 @@ export default function ToolsPage() {
                     <span className="text-sm font-semibold">
                       {soon
                         ? "Coming soon"
-                        : minimum !== null
+                        : plansOff
+                          ? "Open access"
+                          : minimum !== null
                           ? `From ${money(minimum, data.currency)}`
                           : "Plans coming soon"}
                     </span>
@@ -211,7 +221,7 @@ export default function ToolsPage() {
                 }
                 actions={
                   <div className="space-y-3">
-                    {tool.access.allowed && (
+                    {tool.access.allowed && !plansOff && (
                       <p className="text-xs text-ink-3">
                         {tool.access.owned && !tool.access.renewal_due
                           ? `${tool.access.tier_name} plan active`
@@ -276,7 +286,7 @@ export default function ToolsPage() {
           })}
         </div>
       )}
-      {(filter === "all" || filter === "bundles") && (
+      {!plansOff && (filter === "all" || filter === "bundles") && (
         <div className="border-t border-line pt-6">
           <div className="mb-4 flex items-center gap-3">
             <Package className="h-5 w-5 text-ink-3" />

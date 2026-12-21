@@ -60,6 +60,9 @@ export interface CatalogOffer extends Offer {
 }
 export interface Catalog {
   activation_configured: boolean;
+  /** False while an administrator has plans turned off: every published tool
+   * is open without one and the server lists no offers. */
+  plans_enabled: boolean;
   currency: string;
   tools: CommerceTool[];
   tiers: Tier[];
@@ -172,6 +175,10 @@ export const commerce = {
       })
       .then((r) => r.data),
 };
+/** Absent from an older server, which always sold plans. */
+export function plansAreOff(catalog: Catalog | undefined): boolean {
+  return catalog?.plans_enabled === false;
+}
 export function term(offer: Offer): string {
   if (offer.months)
     return `${offer.months} month${offer.months === 1 ? "" : "s"}`;

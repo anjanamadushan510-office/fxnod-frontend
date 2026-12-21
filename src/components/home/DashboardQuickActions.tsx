@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Bot, ChartCandlestick, LayoutGrid, ArrowRight } from "lucide-react";
 import { useCommerce } from "@/hooks/useCommerce";
+import { plansAreOff } from "@/services/commerce";
 import { useListAutoHubBots } from "@/services/api/endpoints/auto-hub/auto-hub";
 
 const TOOLS = [
@@ -41,7 +42,7 @@ export function DashboardQuickActions() {
       <div className="flex justify-between gap-3 items-center">
         <h2 className="text-lg font-semibold text-ink">Your trading tools</h2>
         <Link href="/tools" className="text-xs text-ink-2 hover:underline">
-          Packages & bundles →
+          {plansAreOff(commerce.data) ? "Discover tools →" : "Packages & bundles →"}
         </Link>
       </div>
       <div className="grid md:grid-cols-3 gap-3">
@@ -64,7 +65,9 @@ export function DashboardQuickActions() {
                       ? (tool?.access.tier_name ?? "Ready")
                       : tool?.access.renewal_due
                         ? "Renewal needed"
-                        : "Package required"}
+                        : plansAreOff(commerce.data)
+                          ? "Not active"
+                          : "Package required"}
                 </span>
               </div>
               <h3 className="mt-3 text-base font-semibold text-ink">{item.name}</h3>

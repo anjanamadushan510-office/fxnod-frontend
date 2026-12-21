@@ -7,9 +7,11 @@ import { Users, Plus, ShieldCheck } from "lucide-react";
 import {
   commerce,
   commerceError,
+  plansAreOff,
   type TeamPackage,
   type TeamMember,
 } from "@/services/commerce";
+import { useCommerce } from "@/hooks/useCommerce";
 import { useAuthStore } from "@/stores/authStore";
 
 const input =
@@ -25,6 +27,7 @@ const expiry = (value: string | null) =>
 export default function AutoHubTeamPage() {
   const user = useAuthStore((s) => s.user);
   const client = useQueryClient();
+  const catalog = useCommerce();
   const query = useQuery({
     queryKey: ["autohub-teams", user?.id],
     queryFn: commerce.teams,
@@ -104,7 +107,8 @@ export default function AutoHubTeamPage() {
       {query.data?.owned.map((team) => (
         <TeamCard key={team.id} team={team} refresh={refresh} />
       ))}
-      {query.data && !query.data.owned.length && (
+      {/* A Team package cannot be bought while plans are off. */}
+      {query.data && !query.data.owned.length && !plansAreOff(catalog.data) && (
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-semibold text-ink">Build your Auto Hub team</h2>
           <p className="mt-2 text-sm leading-6 text-ink-2">

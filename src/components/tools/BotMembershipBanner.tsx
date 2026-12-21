@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useCommerce } from "@/hooks/useCommerce";
+import { plansAreOff } from "@/services/commerce";
 
 /** Only checked-out plans grant access, including time-limited $0 offers. */
 export function BotMembershipBanner({
@@ -12,7 +13,8 @@ export function BotMembershipBanner({
   toolId: "dbot" | "autohub";
 }) {
   const { data } = useCommerce();
-  if (!data) return null;
+  // With plans off there is no membership to explain or to sell.
+  if (!data || plansAreOff(data)) return null;
   const tool = data.tools.find((item) => item.id === toolId);
   const real = !!tool?.access.capabilities.includes("bot_real");
   const demo = !!tool?.access.capabilities.includes("bot_demo");
