@@ -2,7 +2,7 @@
  * FXNOD's Terms of Use and Privacy Policy.
  *
  * Every statement here describes what the product does today, read from the
- * code on the date in `LEGAL_UPDATED`: what is stored (auth, trading, wallet
+ * code on the document's `updated` date: what is stored (auth, trading, wallet
  * and referral services), the cookies the web app sets, and the outside
  * services that handle data. When the product changes in a way a section
  * describes, the section changes in the same commit and the date moves.
@@ -12,8 +12,6 @@
  * through FXNOD is lawful in a given country.
  */
 import { COMPANY_LEGAL_NAME, CONTACT_EMAIL } from "@/lib/site";
-
-export const LEGAL_UPDATED = "11 November 2026";
 
 export type LegalBlock = string | { list: string[] };
 
@@ -25,6 +23,8 @@ export interface LegalSection {
 
 export interface LegalDoc {
   title: string;
+  /** Shown to the reader; each document moves its own date. */
+  updated: string;
   path: string;
   description: string;
   intro: string;
@@ -35,6 +35,7 @@ const CONTACT = `${COMPANY_LEGAL_NAME}, Sri Lanka. Email: ${CONTACT_EMAIL}.`;
 
 export const TERMS: LegalDoc = {
   title: "Terms of Use",
+  updated: "22 December 2026",
   path: "/terms",
   description: `The terms for using FXNOD, operated by ${COMPANY_LEGAL_NAME}: accounts, Deriv connections, packages, the FXNOD Wallet, bots, the partner programme and liability.`,
   intro: `These terms are an agreement between you and ${COMPANY_LEGAL_NAME}, the company in Sri Lanka that operates FXNOD ("FXNOD", "we", "us"). They apply when you visit fxnod.com, create an account, or use Trade Pilot, Bot Forge, Auto Hub, the FXNOD Wallet or the partner programme. By creating an account you accept them. If you do not agree, do not use FXNOD.`,
@@ -117,7 +118,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         {
           list: [
-            "Each tool needs an active package. Packages, their features, periods and prices are shown in Discover. The price you pay is the one on the confirmation screen.",
+            "FXNOD may require a package for a tool. While no package is required, every tool is free to use. When packages are on sale, Discover shows them with their features, periods and prices. The price you pay is the one on the confirmation screen.",
             "A package is one payment for its period (for example one month, six months or lifetime). It does not renew automatically. Lifetime means for as long as FXNOD offers that tool.",
             "New accounts may receive free trial access. A trial ends on the date shown in Active Tools and does not turn into a paid package.",
             "Buying the same package again adds its period to the time you have left. Moving to a higher package starts at once at its full price, and unused time on the lower one is not credited.",
@@ -234,6 +235,7 @@ export const TERMS: LegalDoc = {
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
+  updated: "11 November 2026",
   path: "/privacy",
   description: `What personal data FXNOD collects, why, who handles it, how long it is kept and your rights. FXNOD is operated by ${COMPANY_LEGAL_NAME}, Sri Lanka.`,
   intro: `${COMPANY_LEGAL_NAME} ("FXNOD", "we", "us") operates fxnod.com and FXNOD's services and is the controller of the personal data described here. This policy explains what we collect, why, who handles it for us, how long we keep it and the choices you have. Deriv is a separate company: what Deriv does with your data is covered by Deriv's own privacy policy.`,

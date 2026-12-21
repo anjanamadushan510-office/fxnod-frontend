@@ -1,7 +1,7 @@
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { LEGAL_UPDATED, type LegalBlock, type LegalDoc } from "@/content/legal";
+import type { LegalBlock, LegalDoc } from "@/content/legal";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 function Block({ block }: { block: LegalBlock }) {
@@ -38,7 +38,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         <article className="max-w-3xl mx-auto">
           <p className="text-[11px] uppercase tracking-[0.18em] text-gold mb-3">Legal</p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold mb-3">{doc.title}</h1>
-          <p className="text-sm text-zinc-400 mb-8">Last updated {LEGAL_UPDATED}</p>
+          <p className="text-sm text-zinc-400 mb-8">Last updated {doc.updated}</p>
 
           <p className="text-lg leading-relaxed text-zinc-100 border-l-2 border-gold pl-5 mb-10">{doc.intro}</p>
 
