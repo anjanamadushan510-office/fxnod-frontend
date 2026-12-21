@@ -71,7 +71,7 @@ export const MINDSET_GUIDES: Guide[] = [
         type: "table",
         head: ["Cost", "Typical range", "Notes"],
         rows: [
-          ["The tool", "Free to a monthly fee", "Bot Forge and Auto Hub require an active tool package; review current prices in Discover"],
+          ["The tool", "Free to a monthly fee", "FXNOD's Bot Forge and Auto Hub are free to use"],
           ["Hosting", "Nothing to a monthly fee", "Needed only for bots that run on your own machine or a VPS"],
           ["Trading capital", "Your choice", "The only cost that is at risk on every trade"],
         ],
@@ -115,7 +115,7 @@ export const MINDSET_GUIDES: Guide[] = [
       },
       {
         q: "How much does a trading bot cost?",
-        a: "From nothing to hundreds a month. Price does not indicate quality. FXNOD's bot tools require a package; current terms appear in Discover.",
+        a: "From nothing to hundreds a month. Price does not indicate quality. FXNOD's bot tools are free to use.",
       },
     ],
     related: ["how-to-calculate-position-size", "how-to-grow-a-small-trading-account"],

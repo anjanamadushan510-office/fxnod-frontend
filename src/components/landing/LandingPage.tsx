@@ -141,8 +141,8 @@ export function LandingPage({ guides }: { guides: LandingGuide[] }) {
             </div>
             <div>
               <p className="text-xs text-zinc-500 mb-1">Access</p>
-              <p className="font-display text-2xl sm:text-3xl font-semibold">Tool packages</p>
-              <p className="text-xs text-zinc-500 mt-1">Choose a tool package</p>
+              <p className="font-display text-2xl sm:text-3xl font-semibold">Free</p>
+              <p className="text-xs text-zinc-500 mt-1">Every tool, every account</p>
             </div>
             <div>
               <p className="text-xs text-zinc-500 mb-1">Wallet</p>
@@ -218,18 +218,18 @@ export function LandingPage({ guides }: { guides: LandingGuide[] }) {
 
         <section id="access" className="px-5 sm:px-8 lg:px-12 pb-24">
           <div className="max-w-6xl mx-auto">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-3">Packages built around your tools.</h2>
-            <p className="text-zinc-400 max-w-xl mb-10 leading-relaxed">Choose a package for each tool. Compare features and access periods in Discover before activating your tools.</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-3">Every tool is free.</h2>
+            <p className="text-zinc-400 max-w-xl mb-10 leading-relaxed">FXNOD is completely free to use: no package, no subscription, no sign-up fee.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <article className="bg-panel border border-line rounded-3xl p-5 sm:p-8">
-                <p className="text-[11px] uppercase tracking-[0.14em] text-gold mb-3">Tool packages</p>
-                <h3 className="font-display text-2xl font-semibold mb-3">Choose your access</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">Trade Pilot, Bot Forge and Auto Hub use tool packages; current prices and terms are shown in Discover. Choose a package with demo access to practise with virtual funds.</p>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-gold mb-3">Free access</p>
+                <h3 className="font-display text-2xl font-semibold mb-3">All three tools</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">Trade Pilot, Bot Forge and Auto Hub are open to every account, on demo and real Deriv accounts. Start on demo to practise with virtual funds.</p>
               </article>
               <article className="rounded-3xl p-5 sm:p-8 border border-gold/25" style={{ background: "linear-gradient(160deg, #1A3358 0%, #101827 58%)" }}>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-accent mb-3">Bundles &amp; offers</p>
-                <h3 className="font-display text-2xl font-semibold mb-3">Pay from your FXNOD Wallet</h3>
-                <p className="text-sm text-zinc-300 leading-relaxed">Review access periods, bundle offers and any eligible coupon in Discover. Top up your FXNOD Wallet when you are ready to activate a package.</p>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-accent mb-3">Your money</p>
+                <h3 className="font-display text-2xl font-semibold mb-3">It stays in your Deriv account</h3>
+                <p className="text-sm text-zinc-300 leading-relaxed">No card and no wallet top-up is needed. You trade with your own Deriv balance, so on a real account your stake is at risk on every trade.</p>
               </article>
             </div>
           </div>

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Partner programme",
   description:
-    "Invite people to FXNOD and earn on what they trade, and on what the people they invite trade. Current tool packages and access requirements are shown in Discover.",
+    "Invite people to FXNOD and earn on what they trade, and on what the people they invite trade. Every FXNOD tool is free to use.",
   path: "/partner",
 });
 
@@ -56,7 +56,7 @@ export default function PartnerProgrammePage() {
         <p className="m-0 mt-4 max-w-[60ch] text-lg leading-relaxed text-[#0a0f1c]/65">
           Invite people to FXNOD and earn a share of what FXNOD earns from them —
           the markup on their Bot Forge trades today, and every paid product we add.
-          Current tool packages and access requirements are shown in Discover. You
+          Every FXNOD tool is free for the people you invite. You
           also earn on the people they invite.
         </p>
 

@@ -142,7 +142,7 @@ export function RegisterForm() {
             The Ultimate Trading Hub
           </h2>
           <p id="slide-copy" className="text-sm text-zinc-300 max-w-md leading-relaxed mb-6">
-            Build and run your own Deriv strategies. Choose a tool package and access period from your FXNOD Wallet.
+            Build and run your own Deriv strategies. Every tool is free to use, on demo and real accounts.
           </p>
           <div className="flex gap-2" id="slide-dots">
             <button

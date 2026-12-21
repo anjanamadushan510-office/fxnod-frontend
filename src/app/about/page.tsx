@@ -105,9 +105,9 @@ export default function AboutPage() {
 
             <h2 className="font-display text-2xl font-semibold text-white pt-6">What it costs</h2>
             <p>
-              Every new account gets 7 days of Pro access to all three tools at no cost. After that, each tool
-              requires an active package, bought in Discover and paid from your FXNOD Wallet, which you top up with
-              USDT on TRC-20 or BEP-20. A package is one payment for its period and does not renew by itself.
+              FXNOD is completely free to use. All three tools are open to every account, on demo and real Deriv
+              accounts, with no package, subscription or sign-up fee. On a real account your own stake is at risk
+              on every trade.
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white pt-6">Who runs FXNOD</h2>

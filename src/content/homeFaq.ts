@@ -12,15 +12,15 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I get started?",
-    a: "Create an FXNOD account with your email and confirm it with the code FXNOD emails you; your 7-day Pro trial of all three tools starts at once. Then connect your Deriv account from Connected Accounts. You sign in on Deriv's own page, so FXNOD never sees your Deriv password. Start on your Deriv demo account to try every tool with virtual funds.",
+    a: "Create an FXNOD account with your email and confirm it with the code FXNOD emails you. All three tools are free and open at once. Then connect your Deriv account from Connected Accounts. You sign in on Deriv's own page, so FXNOD never sees your Deriv password. Start on your Deriv demo account to try every tool with virtual funds.",
   },
   {
     q: "Is FXNOD free?",
-    a: "Every new account gets 7 days of Pro access to all three tools at no cost. After that, each tool needs a package, bought in Discover and paid from your FXNOD Wallet. Discover shows current prices, features and access periods.",
+    a: "Yes, FXNOD is completely free to use. Trade Pilot, Bot Forge and Auto Hub are open to every account, on demo and real Deriv accounts, with no package, subscription or sign-up fee. On a real account your own stake is still at risk on every trade.",
   },
   {
-    q: "How do I pay for FXNOD?",
-    a: "Top up your FXNOD Wallet with USDT on TRC-20 (Tron) or BEP-20 (BNB Smart Chain): open Wallet, press Top up and send USDT on that network to the address shown. It is credited automatically once the network confirms it. Then buy a package in Discover. A package is one payment and never renews by itself.",
+    q: "Do I need to pay or add a card?",
+    a: "No. FXNOD asks for no card, and you do not need to top up your FXNOD Wallet to use the tools. You trade with the balance in your own Deriv account, which you fund on Deriv.",
   },
   {
     q: "What is the difference between Bot Forge and Auto Hub?",
@@ -32,7 +32,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can I send FXNOD Wallet funds to Deriv?",
-    a: "Not yet; transfers to Deriv are coming soon. The FXNOD Wallet is topped up with USDT and pays for tool packages. Every trade uses the balance in your own Deriv account.",
+    a: "Not yet; transfers to Deriv are coming soon. You do not need the FXNOD Wallet to use the tools. Every trade uses the balance in your own Deriv account.",
   },
   {
     q: "Can a trading bot guarantee a profit?",

@@ -86,7 +86,7 @@ export const CHOOSING_GUIDES: Guide[] = [
           "A bot cannot start without a stop loss, and the stop loss is checked on the server before every trade.",
           "A run ends at its stop loss or profit target, or when you stop it. Home lists every running bot on your account, from any device.",
           "You connect Deriv on Deriv's own page, so FXNOD never sees your Deriv password.",
-          "Every new account gets 7 days of Pro access at no cost; after that a package is needed.",
+          "It is free to use, on demo and real accounts, with no package or subscription.",
         ],
       },
       {
@@ -175,7 +175,7 @@ export const CHOOSING_GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "FXNOD costs money after a free 7-day Pro trial: Basic is $10 and Pro $20 a month per tool, or $25 a month for all three. It has no XML import, and it trades only on Deriv for now.",
+        text: "FXNOD is free to use, like Deriv Bot, so price does not decide between them. FXNOD has no XML import, and it trades only on Deriv for now.",
       },
       { type: "h2", text: "Before you connect any third-party tool" },
       {
@@ -207,7 +207,7 @@ export const CHOOSING_GUIDES: Guide[] = [
       },
       {
         q: "Are there free alternatives to Deriv Bot?",
-        a: "Deriv's Deriv Bot page lists no charge for the bot itself, and writing your own program on Deriv's API costs only your time. FXNOD gives every new account a 7-day Pro trial at no cost; after that it is paid.",
+        a: "Deriv's Deriv Bot page lists no charge for the bot itself, and writing your own program on Deriv's API costs only your time. FXNOD's tools are free to use too, with no package or subscription.",
       },
     ],
     related: ["what-is-deriv-bot", "deriv-bot-that-runs-when-browser-is-closed", "fxnod-pricing"],

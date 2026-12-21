@@ -164,7 +164,7 @@ export const BOT_GUIDES: Guide[] = [
     faq: [
       {
         q: "Can I run a Deriv bot for free?",
-        a: "Bot Forge and Auto Hub require an active package with the appropriate demo or real trading access. A Deriv demo account trades virtual funds. Trading a real account always puts your own stake at risk.",
+        a: "Bot Forge and Auto Hub are free to use, on demo and real accounts. A Deriv demo account trades virtual funds. Trading a real account always puts your own stake at risk.",
       },
       {
         q: "Can I start with a small amount?",
@@ -884,7 +884,7 @@ export const BOT_GUIDES: Guide[] = [
       },
       {
         q: "How much does a trading bot cost?",
-        a: "It ranges from free to expensive, and price is no guide to quality. Bot Forge and Auto Hub use tool packages; current prices and terms are shown in Discover.",
+        a: "It ranges from free to expensive, and price is no guide to quality. FXNOD's Bot Forge and Auto Hub are free to use.",
       },
       {
         q: "Which is the best trading bot for Deriv?",

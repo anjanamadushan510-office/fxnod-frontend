@@ -21,7 +21,7 @@ export const CONTACT_EMAIL = "business@fxnod.com";
 export const DEPLOYMENT_HOST_SUFFIX = ".vercel.app";
 
 export const SITE_DESCRIPTION =
-  "FXNOD is a trading terminal for Deriv accounts. Trade by hand in Trade Pilot, build a bot without code in Bot Forge, or start a ready-made bot in Auto Hub. Check current packages in Discover.";
+  "FXNOD is a trading terminal for Deriv accounts. Trade by hand in Trade Pilot, build a bot without code in Bot Forge, or start a ready-made bot in Auto Hub. Every tool is free to use.";
 
 /** 1280x720, served from /public and excluded from the middleware matcher. */
 export const OG_IMAGE = {

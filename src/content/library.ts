@@ -70,7 +70,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     intro: "Charts, risk and discipline: what to understand before any tool is useful.",
     cta: {
       title: "Practise it with virtual funds",
-      text: "Trade Pilot gives you a live chart and Deriv's contracts on your demo account. There is nothing to install; check the required package in Discover.",
+      text: "Trade Pilot gives you a live chart and Deriv's contracts on your demo account. It is free, and there is nothing to install.",
     },
     guides: BASICS_GUIDES,
   },
@@ -100,7 +100,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     intro: "Leverage, margin, pips, stops and the markets people ask about, each with a worked example.",
     cta: {
       title: "Try it without risking money",
-      text: "Connect your Deriv demo account to FXNOD and place the trade you just read about with virtual funds. Check the available tool packages in Discover.",
+      text: "Connect your Deriv demo account to FXNOD and place the trade you just read about with virtual funds. Every FXNOD tool is free.",
     },
     guides: CONCEPT_GUIDES,
   },
@@ -120,7 +120,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     intro: "What it costs, how long it takes, why most lose, and the services sold around it.",
     cta: {
       title: "Learn the mechanics at no cost",
-      text: "FXNOD tools require a package, with any temporary $0 offer clearly marked in Discover. Use your Deriv demo account to practise with virtual funds before trading real money.",
+      text: "FXNOD's tools are free to use. Use your Deriv demo account to practise with virtual funds before trading real money.",
     },
     guides: MINDSET_GUIDES,
   },

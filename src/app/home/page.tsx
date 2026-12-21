@@ -42,7 +42,7 @@ export default function HomePage() {
             href="/tools"
             className="min-h-11 px-3 sm:px-4 rounded-lg border border-line text-xs sm:text-sm text-ink flex items-center justify-center shrink-0 hover:bg-surface-2"
           >
-            <span className="sm:hidden">Explore</span><span className="hidden sm:inline">Explore packages</span>
+            <span className="sm:hidden">Explore</span><span className="hidden sm:inline">Explore tools</span>
           </Link>
         </header>
         <FirstDemoRunCard />

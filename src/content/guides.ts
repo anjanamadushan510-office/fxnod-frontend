@@ -95,37 +95,20 @@ export const RISK_NOTE: GuideBlock = {
 };
 
 /**
- * FXNOD's package prices, copied from production's commerce catalogue on the
- * date in the note. The pricing and payment guides both show this one table,
- * so a price change is one edit here (and a new date). The catalogue is not
- * public, so these pages cannot read it at build time.
+ * What FXNOD costs while price plans are turned off in the admin console
+ * (wallet-service, `commerce_settings.plans_enabled`). These pages are built,
+ * so they cannot read the switch: when plans are turned back on, restore the
+ * package copy and prices with a revert of the commit that added this block.
  */
-const PRICE_DATE_NOTE: GuideBlock = {
+const FREE_NOTE: GuideBlock = {
   type: "p",
-  text: "Prices on 10 November 2026, in US dollars, paid in USDT. Discover always shows the current price, and the price you pay is the one on the confirmation screen.",
+  text: "As of 22 December 2026, FXNOD is completely free to use. Every account has full access to Trade Pilot, Bot Forge and Auto Hub, on demo and real Deriv accounts. There is no package to buy, no subscription, no sign-up fee and no trial period that runs out.",
 };
 
-const PRICE_TABLE: GuideBlock = {
-  type: "table",
-  head: ["Package", "1 month", "6 months", "Lifetime"],
-  rows: [
-    ["Trade Pilot, Bot Forge or Auto Hub: Basic", "$10", "$50", "$100"],
-    ["Trade Pilot, Bot Forge or Auto Hub: Pro", "$20", "$100", "$200"],
-    ["Complete toolkit: Pro on all three tools", "$25", "$125", "$250"],
-    ["Auto Hub Team 5: up to 5 members", "$49", "$249", "$499"],
-    ["Auto Hub Team 15: up to 15 members", "$99", "$499", "$999"],
-  ],
-};
-
-const PACKAGE_RULES: GuideBlock = {
-  type: "list",
-  items: [
-    "On Bot Forge and Auto Hub, Basic runs bots on a demo account only. Pro runs them on demo and real accounts.",
-    "Team packages let the owner add members by their verified FXNOD email.",
-    "Every new account gets 7 days of Pro access to all three tools at no cost, so you can try them before you pay.",
-    "A package is one payment for its period. Nothing renews automatically.",
-    "Buying the same package again adds its period to the time you have left. Moving to a higher package starts at once at its full price, and unused time on the lower one is not credited.",
-  ],
+const TRADING_COST_NOTE: GuideBlock = {
+  type: "note",
+  title: "Free tools, real stakes",
+  text: "The tools are free; trading is not free of cost. On a real account you pay the stake of every trade from your own Deriv balance, at the price Deriv quotes, and you can lose it. FXNOD's terms of use explain how FXNOD is paid.",
 };
 
 /** "Over 4", "Rise / Fall, 5 ticks", "1% Accumulator". */
@@ -159,13 +142,13 @@ export const GUIDES: Guide[] = [
     slug: "how-to-start-trading-on-fxnod",
     title: "How to start trading on FXNOD, step by step",
     description:
-      "From sign-up to your first trade on FXNOD: confirm your email, use the 7-day Pro trial, connect your Deriv account and start on demo.",
+      "From sign-up to your first trade on FXNOD: confirm your email, connect your Deriv account and start on demo. Every tool is free.",
     tag: "Getting started",
     published: "2026-11-10",
-    updated: "2026-11-10",
+    updated: "2026-12-22",
     image: "/assets/login-slide-1.jpg",
     answer:
-      "Create an FXNOD account with your email and confirm it with the code FXNOD emails you. Every new account gets 7 days of Pro access to all three tools, Trade Pilot, Bot Forge and Auto Hub, at no cost and with no payment details. Then open Connected Accounts, press Connect Deriv and approve access on Deriv's own page. Select your Deriv demo account and try a tool with virtual funds before you use real money.",
+      "Create an FXNOD account with your email and confirm it with the code FXNOD emails you. All three tools, Trade Pilot, Bot Forge and Auto Hub, are free and open as soon as you sign in, with no payment details. Then open Connected Accounts, press Connect Deriv and approve access on Deriv's own page. Select your Deriv demo account and try a tool with virtual funds before you use real money.",
     body: [
       { type: "h2", text: "What you need" },
       {
@@ -189,8 +172,8 @@ export const GUIDES: Guide[] = [
             text: "FXNOD emails you a code from no-reply@fxnod.com. Enter it on the next screen. You cannot sign in with your password until the email is confirmed. If the mail does not arrive, look in your spam folder.",
           },
           {
-            title: "Your 7-day Pro trial starts",
-            text: "Every new account gets 7 days of Pro access to Trade Pilot, Bot Forge and Auto Hub. It costs nothing, needs no card and no wallet top-up, and does not renew into a paid plan. Active Tools shows each tool and the date its access ends.",
+            title: "Sign in: every tool is open",
+            text: "Trade Pilot, Bot Forge and Auto Hub are free for every account. You do not choose a package, enter a card or top up a wallet.",
           },
           {
             title: "Connect your Deriv account",
@@ -204,16 +187,12 @@ export const GUIDES: Guide[] = [
             title: "Pick a tool",
             text: "Trade Pilot places trades by hand. Bot Forge lets you build your own bot without code. Auto Hub starts a bot FXNOD has already built: you choose a market and one of its plans. Bots run on FXNOD's servers, so closing the page does not stop them.",
           },
-          {
-            title: "Keep a tool after the trial",
-            text: "When the 7 days end, a tool stays locked until you buy a package for it. You pay from your FXNOD Wallet, which you top up with USDT. The guide on paying for FXNOD explains each step.",
-          },
         ],
       },
-      { type: "h2", text: "What the trial includes" },
+      { type: "h2", text: "What you get for free" },
       {
         type: "table",
-        head: ["Tool", "What it does", "During the trial"],
+        head: ["Tool", "What it does", "Included"],
         rows: [
           ["Trade Pilot", "Manual trading on your Deriv account", "Manual trading"],
           ["Bot Forge", "Build your own bot without code", "Bots on demo and real accounts"],
@@ -221,20 +200,16 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        type: "p",
-        text: "The trial is given once per account. An account that already had a package for a tool does not get a trial for that tool.",
-      },
-      {
         type: "note",
         title: "Where your money is",
-        text: "Your trading balance stays in your Deriv account. FXNOD places trades on it but does not hold it. The FXNOD Wallet is separate, and it is only used to pay for tool packages.",
+        text: "Your trading balance stays in your Deriv account. FXNOD places trades on it but does not hold it. The FXNOD Wallet is separate, and you do not need to top it up to use the tools.",
       },
       RISK_NOTE,
     ],
     faq: [
       {
-        q: "Is the FXNOD trial free?",
-        a: "Yes. Every new account gets 7 days of Pro access to Trade Pilot, Bot Forge and Auto Hub at no cost. No card or wallet top-up is needed, and it does not turn into a paid plan by itself.",
+        q: "Is FXNOD free to use?",
+        a: "Yes, completely. Trade Pilot, Bot Forge and Auto Hub are open to every account with no package, subscription or sign-up fee. On a real Deriv account your own stake is still at risk on every trade.",
       },
       {
         q: "Do I need a Deriv account to use FXNOD?",
@@ -243,10 +218,6 @@ export const GUIDES: Guide[] = [
       {
         q: "Why can't I sign in after signing up?",
         a: "Your email is not confirmed yet. Enter the code FXNOD emailed you. If it did not arrive, check your spam folder.",
-      },
-      {
-        q: "What happens when the trial ends?",
-        a: "The tools lock until you buy a package in Discover. Nothing is charged automatically, and your Deriv account and its balance are not affected.",
       },
       {
         q: "Should I start on a real account?",
@@ -421,7 +392,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What it costs" },
       {
         type: "p",
-        text: "Trade Pilot requires an active tool package. Review current pricing and access periods in Discover. The stake, the payout and the result of every trade are the ones on your Deriv account.",
+        text: "Trade Pilot is free to use, with no package or subscription. The stake, the payout and the result of every trade are the ones on your Deriv account.",
       },
       RISK_NOTE,
     ],
@@ -432,7 +403,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Do I need to deposit money into FXNOD to trade?",
-        a: "No. Trade Pilot trades with the balance in your Deriv account; on a demo account that is Deriv's virtual money. The FXNOD Wallet is only used to pay for tool packages.",
+        a: "No. Trade Pilot trades with the balance in your Deriv account; on a demo account that is Deriv's virtual money. Trade Pilot is free, so the FXNOD Wallet does not need a balance.",
       },
       {
         q: "Can I use Trade Pilot on a phone?",
@@ -536,7 +507,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What it costs" },
       {
         type: "p",
-        text: "Bot Forge requires an active tool package. Review current pricing in Discover, and test a bot on a demo account before using real money.",
+        text: "Bot Forge is free to use, on demo and real accounts, with no package or subscription. Test a bot on a demo account before using real money.",
       },
       RISK_NOTE,
     ],
@@ -722,29 +693,33 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-pay-for-fxnod",
-    title: "How to pay for FXNOD: top up with USDT and buy a package",
+    title: "How to pay for FXNOD: you do not need to",
     description:
-      "Pay for FXNOD tools: top up your FXNOD Wallet with USDT on TRC-20 or BEP-20, then buy a package in Discover. Prices, steps and what to avoid.",
+      "FXNOD is completely free to use: there is no package to buy and no wallet top-up needed. What the FXNOD Wallet is, and how a USDT top-up works.",
     tag: "Getting started",
     published: "2026-11-10",
-    updated: "2026-11-10",
+    updated: "2026-12-22",
     image: "/assets/login-slide-2.jpg",
     answer:
-      "FXNOD tools are paid for from your FXNOD Wallet, and the wallet is topped up with USDT. Open Wallet, press Top up, choose TRC-20 (Tron) or BEP-20 (BNB Smart Chain) and send USDT on that network to the address shown. The wallet is credited automatically once the network confirms the transfer. Then open Discover, choose a tool and a package, and confirm. Each package is one payment for its period and never renews by itself.",
+      "You do not need to pay for FXNOD. Trade Pilot, Bot Forge and Auto Hub are free for every account, with no package, subscription or sign-up fee, and no card or wallet top-up is needed. You trade with the balance in your own Deriv account, which you fund on Deriv. The FXNOD Wallet still accepts USDT, but there is nothing to buy with it at the moment, so do not top it up to use the tools.",
     body: [
-      { type: "h2", text: "Two balances, two jobs" },
+      { type: "h2", text: "What it costs" },
+      FREE_NOTE,
+      TRADING_COST_NOTE,
+      { type: "h2", text: "Two balances" },
       {
         type: "list",
         items: [
           "Your Deriv account holds the money you trade with. FXNOD places trades on it but never holds it. You fund it on Deriv, with the methods listed on Deriv's payment methods page.",
-          "Your FXNOD Wallet holds the money you pay FXNOD with. It is used to buy tool packages, and it is topped up with USDT.",
+          "Your FXNOD Wallet is a separate balance, topped up with USDT. The tools do not need it.",
         ],
       },
       {
-        type: "p",
-        text: "Money in the FXNOD Wallet cannot be moved to Deriv yet; that is coming soon. Top up only what you plan to spend on packages.",
+        type: "note",
+        title: "Before you top up the FXNOD Wallet",
+        text: "Money in the FXNOD Wallet cannot be withdrawn or moved to Deriv at present, and there is nothing to buy with it while the tools are free. To add money for trading, deposit on Deriv instead.",
       },
-      { type: "h2", text: "Step 1: top up your FXNOD Wallet" },
+      { type: "h2", text: "How a wallet top-up works" },
       {
         type: "steps",
         items: [
@@ -775,122 +750,70 @@ export const GUIDES: Guide[] = [
         title: "A deposit that has not appeared",
         text: "Open Top up, choose Need help? and paste the transaction ID (TxID) from your exchange or wallet. FXNOD's team reviews it and credits the wallet when the transfer is found on the chain. A transfer is never credited twice.",
       },
-      { type: "h2", text: "Step 2: buy a package in Discover" },
-      {
-        type: "steps",
-        items: [
-          {
-            title: "Open Discover",
-            text: "Discover lists every tool with its packages, features and access periods.",
-          },
-          {
-            title: "Choose a tool and a package",
-            text: "Pick the package and the access period: one month, six months or lifetime. Enter a coupon code if you have one.",
-          },
-          {
-            title: "Review and confirm",
-            text: "FXNOD shows the total. The price is held for 10 minutes, and nothing is taken until you press Confirm. The amount is paid from your FXNOD Wallet balance.",
-          },
-          {
-            title: "Start using the tool",
-            text: "The package starts at once. Active Tools shows each tool and the date its access ends.",
-          },
-        ],
-      },
-      { type: "h2", text: "Packages and prices" },
-      PRICE_DATE_NOTE,
-      PRICE_TABLE,
-      PACKAGE_RULES,
       {
         type: "links",
-        items: [{ href: "/guides/fxnod-pricing", label: "FXNOD pricing", text: "What each package includes, and which one fits." }],
+        items: [{ href: "/guides/fxnod-pricing", label: "FXNOD pricing", text: "What is free and what each tool includes." }],
       },
       RISK_NOTE,
     ],
     faq: [
       {
         q: "How do I pay for FXNOD?",
-        a: "Top up your FXNOD Wallet with USDT on TRC-20 or BEP-20, then buy a package in Discover. The package is paid from the wallet balance.",
+        a: "You do not need to. FXNOD is completely free to use: every tool is open to every account without a package or a wallet top-up.",
       },
       {
-        q: "Can I pay FXNOD with a card, PayPal or M-Pesa?",
-        a: "Not directly. FXNOD accepts USDT on TRC-20 and BEP-20. Many people buy USDT on an exchange with their local payment method and send it to their FXNOD deposit address.",
+        q: "Do I need to add a card, PayPal or M-Pesa to FXNOD?",
+        a: "No. FXNOD asks for no payment method. You fund your trading balance on Deriv, with the methods Deriv offers in your country.",
+      },
+      {
+        q: "Should I top up my FXNOD Wallet?",
+        a: "Not to use the tools. They are free, and money in the FXNOD Wallet cannot be withdrawn or moved to Deriv at present.",
       },
       {
         q: "Which network should I use for USDT?",
-        a: "TRC-20 (Tron) or BEP-20 (BNB Smart Chain). Choose the same network in FXNOD and on the exchange you send from. Never send on Ethereum (ERC-20): it is not credited.",
+        a: "If you do top up, TRC-20 (Tron) or BEP-20 (BNB Smart Chain). Choose the same network in FXNOD and on the exchange you send from. Never send on Ethereum (ERC-20): it is not credited.",
       },
       {
         q: "How long does a deposit take?",
         a: "Usually a few minutes. The wallet is credited after 19 confirmations on Tron or 15 on BNB Smart Chain.",
       },
       {
-        q: "Does a package renew automatically?",
-        a: "No. Each package is one payment for its period. When it ends, the tool locks until you buy another.",
-      },
-      {
         q: "Is my FXNOD Wallet my trading balance?",
-        a: "No. You trade with the balance in your Deriv account. The FXNOD Wallet only pays for FXNOD packages, and its funds cannot be moved to Deriv yet.",
+        a: "No. You trade with the balance in your Deriv account. The two are separate.",
       },
     ],
     related: ["how-to-start-trading-on-fxnod", "connect-deriv-account", "auto-hub-ready-made-bots"],
   },
   {
     slug: "fxnod-pricing",
-    title: "FXNOD pricing: what each tool costs",
+    title: "FXNOD pricing: every tool is free",
     description:
-      "FXNOD prices: a free 7-day Pro trial, then Basic from $10 and Pro from $20 a month per tool, or $25 a month for all three. Paid in USDT, never auto-renewed.",
+      "FXNOD is completely free to use: Trade Pilot, Bot Forge and Auto Hub on demo and real Deriv accounts, with no package, subscription or sign-up fee.",
     tag: "Getting started",
     published: "2026-11-10",
-    updated: "2026-11-10",
+    updated: "2026-12-22",
     image: "/assets/login-slide-2.jpg",
     answer:
-      "Every new FXNOD account gets 7 days of Pro access to all three tools, Trade Pilot, Bot Forge and Auto Hub, at no cost. After that, each tool needs a package: Basic is $10 a month and Pro is $20 a month per tool, and the Complete toolkit gives Pro on all three for $25 a month. Six-month and lifetime packages cost less per month. Packages are paid in USDT from your FXNOD Wallet and never renew by themselves. There is no sign-up fee.",
+      "FXNOD is completely free to use. Every account has full access to all three tools, Trade Pilot, Bot Forge and Auto Hub, on demo and real Deriv accounts. There is no package to buy, no subscription, no sign-up fee and no card or wallet top-up. On a real account you still pay the stake of each trade from your own Deriv balance, and you can lose it.",
     body: [
-      { type: "h2", text: "Packages and prices" },
-      PRICE_DATE_NOTE,
-      PRICE_TABLE,
-      { type: "h2", text: "What Basic and Pro include" },
+      { type: "h2", text: "What it costs" },
+      FREE_NOTE,
+      { type: "h2", text: "What is included" },
       {
         type: "table",
-        head: ["Tool", "Basic", "Pro"],
+        head: ["Tool", "What you get", "Price"],
         rows: [
-          ["Trade Pilot (manual trading)", "Manual options trading and live market data", "The same features as Basic today"],
-          ["Bot Forge (build your own bot)", "Bots on a Deriv demo account", "Bots on demo and real accounts"],
-          ["Auto Hub (ready-made bots)", "Bots on a Deriv demo account", "Bots on demo and real accounts"],
+          ["Trade Pilot (manual trading)", "Manual options trading and live market data", "Free"],
+          ["Bot Forge (build your own bot)", "Bots on demo and real accounts", "Free"],
+          ["Auto Hub (ready-made bots)", "Bots on demo and real accounts", "Free"],
         ],
       },
-      {
-        type: "p",
-        text: "Auto Hub Team 5 and Team 15 include Pro access for the owner and let the owner add up to 5 or 15 members by their verified FXNOD email.",
-      },
-      { type: "h2", text: "Which package fits" },
-      {
-        type: "list",
-        items: [
-          "To learn: the 7-day Pro trial covers all three tools. After it, Basic on Bot Forge or Auto Hub keeps bots running on a demo account for $10 a month.",
-          "To trade by hand: Trade Pilot Basic, $10 a month.",
-          "To run bots with real money: Pro on Bot Forge or Auto Hub, $20 a month each.",
-          "To use more than one tool: the Complete toolkit, $25 a month, costs less than two Pro packages bought separately.",
-          "If you will keep using a tool: the six-month package costs as much as five months, and the lifetime package as much as ten.",
-        ],
-      },
-      { type: "h2", text: "How you pay" },
-      {
-        type: "p",
-        text: "Top up your FXNOD Wallet with USDT on TRC-20 (Tron) or BEP-20 (BNB Smart Chain), then buy the package in Discover. The guide on paying for FXNOD walks through each step.",
-      },
-      PACKAGE_RULES,
-      {
-        type: "note",
-        title: "What a package does not include",
-        text: "The money you trade with stays in your Deriv account, and a package does not add to it. Deriv sets the price of every contract you buy. A package pays for the FXNOD tool, not for trading results.",
-      },
+      TRADING_COST_NOTE,
       {
         type: "links",
         items: [
-          { href: "/guides/how-to-pay-for-fxnod", label: "How to pay for FXNOD", text: "Top up with USDT and buy a package, step by step." },
-          { href: "/guides/how-to-start-trading-on-fxnod", label: "How to start trading on FXNOD", text: "Sign up, use the trial and connect Deriv." },
+          { href: "/terms", label: "Terms of use", text: "Including how FXNOD is paid." },
+          { href: "/guides/how-to-start-trading-on-fxnod", label: "How to start trading on FXNOD", text: "Sign up, connect Deriv and start on demo." },
         ],
       },
       RISK_NOTE,
@@ -898,23 +821,23 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: "How much does FXNOD cost?",
-        a: "Each tool has a Basic package at $10 a month and a Pro package at $20 a month. The Complete toolkit, Pro on all three tools, is $25 a month. Six-month and lifetime packages are also available. Every new account first gets 7 days of Pro access at no cost.",
+        a: "Nothing to use. Trade Pilot, Bot Forge and Auto Hub are free for every account. The stakes you trade with on a real account are your own money in your Deriv account.",
       },
       {
         q: "Is FXNOD free?",
-        a: "Every new account gets a free 7-day Pro trial of all three tools. After the trial, a tool needs a paid package. There is no sign-up fee.",
+        a: "Yes, completely. Every tool is open to every account, with no package, subscription, sign-up fee or trial period.",
       },
       {
         q: "Is FXNOD a subscription?",
-        a: "No. A package is one payment for one month, six months or lifetime. It does not renew automatically; when it ends, the tool locks until you buy another.",
+        a: "No. There is no subscription and nothing renews.",
       },
       {
-        q: "What is the cheapest way to run a bot on a real account?",
-        a: "Bot Forge Pro or Auto Hub Pro, $20 a month. Basic runs bots on a demo account only.",
+        q: "Can I run a bot on a real account for free?",
+        a: "Yes. Bot Forge and Auto Hub run on demo and real Deriv accounts at no charge for the tool. A bot on a real account trades your own money and can lose it, so start on demo.",
       },
       {
-        q: "Can I pay for FXNOD with a card?",
-        a: "Not directly. FXNOD is paid in USDT on TRC-20 or BEP-20. Many people buy USDT on an exchange with a card or a local payment method and send it to their FXNOD deposit address.",
+        q: "Do I need to add a payment method?",
+        a: "No. FXNOD asks for no card and no wallet top-up.",
       },
     ],
     related: ["how-to-pay-for-fxnod", "how-to-start-trading-on-fxnod", "auto-hub-ready-made-bots"],

@@ -224,7 +224,7 @@ export const BOT_MORE_GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "None of these depends on the bot being profitable. Apply the same question to FXNOD: its bots require a tool package and it wants you to use its tools, so judge them by the checks below too.",
+        text: "None of these depends on the bot being profitable. Apply the same question to FXNOD: its bots are free to use and it wants you to use its tools, so judge them by the checks below too.",
       },
       { type: "h2", text: "Six checks" },
       {
@@ -267,7 +267,7 @@ export const BOT_MORE_GUIDES: Guide[] = [
       },
       {
         q: "Are FXNOD's bots free?",
-        a: "Bot Forge and Auto Hub use tool packages; current prices and terms are shown in Discover. Real trades risk your stake.",
+        a: "FXNOD's Bot Forge and Auto Hub are free to use. Real trades risk your stake.",
       },
       {
         q: "Why would anyone share a profitable bot for free?",
@@ -928,7 +928,7 @@ export const BOT_MORE_GUIDES: Guide[] = [
       { type: "h2", text: "A fair way to find out" },
       {
         type: "p",
-        text: "Run a flat-stake bot on a demo account for a few hundred trades and look at the numbers. A demo account uses virtual funds and helps test the strategy; Bot Forge and Auto Hub still require their displayed tool packages.",
+        text: "Run a flat-stake bot on a demo account for a few hundred trades and look at the numbers. A demo account uses virtual funds and helps test the strategy; Bot Forge and Auto Hub are free to use on it.",
       },
       RISK_NOTE,
     ],

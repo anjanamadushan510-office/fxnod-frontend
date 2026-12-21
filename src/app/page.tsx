@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 /**
  * What the site tells a machine about itself. Only facts the page also shows
- * a person: no ratings, no review counts, and no price. Each tool is sold as
- * a package priced in Discover, so no single Offer here would be true.
+ * a person: no ratings, no review counts, and no price: price plans
+ * can be turned on and off in the console, and this file would not follow.
  */
 const STRUCTURED_DATA: Record<string, unknown>[] = [
   {
