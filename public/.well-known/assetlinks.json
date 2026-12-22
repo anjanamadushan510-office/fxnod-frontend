@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fxnod.app",
+      "sha256_cert_fingerprints": [
+        "DF:11:56:63:4D:7C:B3:47:A1:F4:93:B7:66:7E:B0:61:04:B3:D7:B0:88:D4:6D:BC:0B:EF:19:1B:A8:16:58:0E",
+        "1E:55:C0:6A:58:D5:A8:98:37:D9:A4:B9:4E:9C:6D:04:0B:4B:68:3C:D4:CD:30:39:C3:A9:02:07:E1:A9:15:06",
+        "39:7F:DE:BD:4A:E4:49:FE:A1:1D:1A:46:FA:16:B7:5A:4D:92:35:53:38:14:11:F3:62:BB:45:47:2A:58:F6:ED",
+        "78:14:0E:8C:2F:74:AE:F9:01:9F:3B:53:42:E5:A2:BF:BE:53:3A:69:86:49:3C:96:6E:03:28:7F:2B:DA:4A:6F"
+      ]
+    }
+  }
+]
