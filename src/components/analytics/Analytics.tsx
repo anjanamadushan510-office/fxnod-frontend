@@ -6,7 +6,7 @@ import { startAnalytics, trackGuideView, trackPageView } from "@/lib/analytics";
 import { localeOfPath } from "@/lib/locales";
 
 /** Where each language's guides live. A guide is one segment below its prefix. */
-const GUIDE_PREFIXES = ["/guides/", "/es/guias/", "/fr/guides/", "/si/guides/"];
+const GUIDE_PREFIXES = ["/guides/", "/es/guias/", "/fr/guides/", "/si/guides/", "/sw/miongozo/", "/ha/jagora/"];
 
 function guideSlug(pathname: string): string | null {
   const prefix = GUIDE_PREFIXES.find((p) => pathname.startsWith(p));

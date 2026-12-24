@@ -123,6 +123,11 @@ export function trackGuideDerivSignup(slug: string, language: string): void {
   track("guide_deriv_signup_click", { guide_slug: slug, guide_language: language });
 }
 
+/** The free-bots card on a guide: shown, closed, or which of its two links was followed. */
+export function trackGuideGift(action: "shown" | "dismissed" | "deriv" | "fxnod", slug: string, language: string): void {
+  track(`guide_gift_${action}`, { guide_slug: slug, guide_language: language });
+}
+
 export function trackSignUp(): void {
   track("sign_up", { method: "email" });
 }

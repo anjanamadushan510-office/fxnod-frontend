@@ -4,9 +4,10 @@ import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DerivSignupBox } from "@/components/guides/DerivSignupBox";
+import { GiftPopup } from "@/components/guides/GiftPopup";
 import { readMinutes, type Guide, type GuideBlock, type GuideCta, type GuideProvenance } from "@/content/guides";
 import { formatGuideDateIn, type GuideLabels } from "@/lib/locales";
-import { DERIV_SIGNUP_URL, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { DERIV_SIGNUP_URL, FREE_BOTS_OFFER, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 /**
  * One guide, in whichever language it was written. The page for each
@@ -333,6 +334,9 @@ export function GuideArticle({ guide, path, labels, cta, related, alternates = [
       </main>
 
       <PublicFooter />
+      {FREE_BOTS_OFFER && DERIV_SIGNUP_URL && labels.gift && (
+        <GiftPopup url={DERIV_SIGNUP_URL} text={labels.gift} slug={guide.slug} language={labels.locale} />
+      )}
     </div>
   );
 }

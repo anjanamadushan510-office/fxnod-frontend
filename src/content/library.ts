@@ -7,6 +7,7 @@
  */
 import { GUIDES, type Guide, type GuideCta, type GuideProvenance, type GuideSource } from "./guides";
 import { AUTOHUB_BOT_GUIDES } from "./autohubBots";
+import { AFRICA_GUIDES } from "./learnAfrica";
 import { AUTOMATION_GUIDES } from "./learnAutomation";
 import { BASICS_GUIDES } from "./learnBasics";
 import { BOT_GUIDES } from "./learnBots";
@@ -137,13 +138,13 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   },
   {
     id: "deriv-by-country",
-    title: "Deriv by country",
+    title: "Deriv and forex by country",
     intro: "What traders in Deriv's largest markets ask: local payments, currency, and how to check who is licensed.",
     cta: {
       title: "Funded your account? Keep your limits when the phone is off",
       text: "FXNOD runs a bot on your own Deriv account from its servers, with a stop loss it will not start without. Sign in on Deriv's own page, and try it on the demo account first.",
     },
-    guides: COUNTRY_GUIDES,
+    guides: [...COUNTRY_GUIDES, ...AFRICA_GUIDES],
   },
   {
     id: "deriv-trade-types",
@@ -248,7 +249,7 @@ const DERIV_READ_ON = new Map<Guide, string>([
     guide,
     `${SIGNUP_CHECKED} (the sign-up steps) and ${DERIV_CHECKED} (the rest)`,
   ]),
-  ...COUNTRY_GUIDES.map((guide): [Guide, string] => [guide, COUNTRY_CHECKED]),
+  ...[...COUNTRY_GUIDES, ...AFRICA_GUIDES].map((guide): [Guide, string] => [guide, COUNTRY_CHECKED]),
   ...CHOOSING_GUIDES.map((guide): [Guide, string] => [guide, CHOOSING_CHECKED]),
 ]);
 

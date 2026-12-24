@@ -550,3 +550,24 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .sheet-up { animation: none; }
 }
+
+/* The gift box on the public guides (components/guides/GiftPopup.tsx). */
+@keyframes giftShake {
+  0%, 60%, 100% { transform: rotate(0); }
+  66%, 78% { transform: rotate(-5deg); }
+  72%, 84% { transform: rotate(5deg); }
+}
+@keyframes giftLid {
+  0%, 12%, 58%, 100% { transform: none; }
+  24%, 46% { transform: translateY(-13px) rotate(-9deg); }
+}
+@keyframes giftSparks {
+  0%, 14%, 58%, 100% { opacity: 0; transform: translateY(22px) scale(0.4); }
+  26%, 48% { opacity: 1; transform: none; }
+}
+.gift { transform-origin: 50% 90%; animation: giftShake 3.6s ease-in-out infinite; }
+.gift-lid { transform-origin: 20px 48px; animation: giftLid 3.6s ease-in-out infinite; }
+.gift-sparks { transform-origin: 48px 40px; animation: giftSparks 3.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gift, .gift-lid, .gift-sparks { animation: none; }
+}

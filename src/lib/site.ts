@@ -27,6 +27,13 @@ export const CONTACT_EMAIL = "business@fxnod.com";
  */
 export const DERIV_SIGNUP_URL: string | null = "https://t.deriv.link?t=HBJH2RSRSP4M";
 
+/**
+ * Whether the guides offer FXNOD's bots as a gift. True only while price plans
+ * are turned off (wallet-service, `commerce_settings.plans_enabled`): these
+ * pages cannot read that switch, so set this to false when plans come back.
+ */
+export const FREE_BOTS_OFFER: boolean = true;
+
 /** Hosts ending in this are deployment aliases and previews, never the site itself. */
 export const DEPLOYMENT_HOST_SUFFIX = ".vercel.app";
 
@@ -51,8 +58,8 @@ export function absoluteUrl(path: string): string {
  * listed here. A new public page has to be added on purpose; a new app page
  * is safe by default.
  */
-const INDEXABLE_PATHS = new Set(["/", "/guides", "/es/guias", "/fr/guides", "/si/guides", "/blog", "/partner", "/about", "/risk-disclosure", "/terms", "/privacy"]);
-const INDEXABLE_PREFIXES = ["/guides/", "/es/guias/", "/fr/guides/", "/si/guides/", "/blog/"];
+const INDEXABLE_PATHS = new Set(["/", "/guides", "/es/guias", "/fr/guides", "/si/guides", "/sw/miongozo", "/ha/jagora", "/blog", "/partner", "/about", "/risk-disclosure", "/terms", "/privacy"]);
+const INDEXABLE_PREFIXES = ["/guides/", "/es/guias/", "/fr/guides/", "/si/guides/", "/sw/miongozo/", "/ha/jagora/", "/blog/"];
 
 export function isIndexablePath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
