@@ -8,7 +8,7 @@
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "What is FXNOD?",
-    a: "FXNOD is a web trading terminal for Deriv accounts. It has three tools: Trade Pilot for placing trades by hand, Bot Forge for building your own bot without code, and Auto Hub for starting a ready-made bot. FXNOD is an independent product and is not affiliated with Deriv.",
+    a: "FXNOD is a web trading terminal for Deriv accounts. It has three tools: Trade Pilot for placing trades by hand, Bot Forge for building your own bot without code, and Auto Hub for starting a ready-made bot. FXNOD is an independent product and is not owned, operated or endorsed by Deriv.",
   },
   {
     q: "How do I get started?",

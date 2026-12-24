@@ -330,7 +330,7 @@ export function LandingPage({ guides }: { guides: LandingGuide[] }) {
             </ul>
           </div>
         </div>
-        <p className="max-w-6xl mx-auto text-[11px] text-zinc-600 leading-relaxed">© {new Date().getFullYear()} FXNOD, operated by {COMPANY_LEGAL_NAME}. Trading involves risk and you can lose your entire stake. FXNOD is an independent product and is not affiliated with Deriv, Bybit or Binance.</p>
+        <p className="max-w-6xl mx-auto text-[11px] text-zinc-600 leading-relaxed">© {new Date().getFullYear()} FXNOD, operated by {COMPANY_LEGAL_NAME}. Trading involves risk and you can lose your entire stake. FXNOD is an independent product and is not owned, operated or endorsed by Deriv, Bybit or Binance.</p>
       </footer>
     </div>
   );

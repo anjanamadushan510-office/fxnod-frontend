@@ -54,6 +54,11 @@ export interface GuideLabels {
   sources: string;
   allGuides: string;
   getStarted: string;
+  /**
+   * The box that offers a Deriv account to a reader without one.
+   * A language without this shows no box.
+   */
+  derivSignup?: { title: string; text: string; button: string };
   months: string[];
   /** The index page of this language's guides. */
   index: { title: string; description: string; heading: string; intro: string; collectionName: string; llmsHeading: string };
@@ -77,6 +82,11 @@ export const GUIDE_LABELS: Record<Locale, GuideLabels> = {
     sources: "Sources",
     allGuides: "All guides",
     getStarted: "Get started",
+    derivSignup: {
+      title: "No Deriv account yet?",
+      text: "FXNOD works with your own Deriv account. You open it on Deriv's website, where Deriv decides who it accepts in each country. Start with the demo account, which uses virtual money, then come back and connect it.",
+      button: "Create a Deriv account",
+    },
     months: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
     index: {
       title: "Guides: trading bots, risk and the Deriv tools",
@@ -105,6 +115,11 @@ export const GUIDE_LABELS: Record<Locale, GuideLabels> = {
     sources: "Fuentes",
     allGuides: "Todas las guías",
     getStarted: "Empezar",
+    derivSignup: {
+      title: "¿Aún no tienes cuenta en Deriv?",
+      text: "FXNOD funciona con tu propia cuenta de Deriv. La abres en el sitio de Deriv, que decide a quién acepta en cada país. Empieza con la cuenta demo, que usa dinero virtual, y luego vuelve y conéctala.",
+      button: "Crear una cuenta en Deriv",
+    },
     months: ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
     index: {
       title: "Guías en español: Deriv, índices sintéticos y bots de trading",
@@ -134,6 +149,11 @@ export const GUIDE_LABELS: Record<Locale, GuideLabels> = {
     sources: "Sources",
     allGuides: "Tous les guides",
     getStarted: "Commencer",
+    derivSignup: {
+      title: "Pas encore de compte Deriv ?",
+      text: "FXNOD fonctionne avec votre propre compte Deriv. Vous l'ouvrez sur le site de Deriv, qui décide qui il accepte dans chaque pays. Commencez par le compte démo, en argent virtuel, puis revenez le connecter.",
+      button: "Créer un compte Deriv",
+    },
     months: ["JANV.", "FÉVR.", "MARS", "AVR.", "MAI", "JUIN", "JUIL.", "AOÛT", "SEPT.", "OCT.", "NOV.", "DÉC."],
     index: {
       title: "Guides en français : Deriv, indices synthétiques et robots de trading",

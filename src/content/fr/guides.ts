@@ -34,7 +34,7 @@ const AVERTISSEMENT: GuideBlock = {
 const SOURCE: GuideBlock = {
   type: "note",
   title: "D'où vient cette information",
-  text: `FXNOD est un produit indépendant et n'est pas affilié à Deriv. Ce que cette page dit de Deriv a été vérifié sur le site de Deriv le ${VERIFIE}. Deriv peut modifier ses conditions, ses limites et ses plateformes à tout moment, et ce qui s'applique à vous dépend de votre pays et de la société Deriv auprès de laquelle votre compte est ouvert. Confirmez sur deriv.com tout ce qui compte avant d'agir.`,
+  text: `FXNOD est un produit indépendant et n'appartient pas à Deriv et n'est pas recommandé par Deriv. Ce que cette page dit de Deriv a été vérifié sur le site de Deriv le ${VERIFIE}. Deriv peut modifier ses conditions, ses limites et ses plateformes à tout moment, et ce qui s'applique à vous dépend de votre pays et de la société Deriv auprès de laquelle votre compte est ouvert. Confirmez sur deriv.com tout ce qui compte avant d'agir.`,
 };
 
 export const CTA_FR: GuideCta = {
@@ -217,6 +217,7 @@ export const FR_GUIDES: LocalGuide[] = [
 
   {
     slug: "comment-trader-sur-deriv",
+    signupFirst: true,
     title: "Comment trader sur Deriv : le guide du débutant",
     description:
       "Débutez sur Deriv dans le bon ordre : compte démo, un seul marché, un contrat simple, des limites fixées, puis seulement un petit dépôt.",

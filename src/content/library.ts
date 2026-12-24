@@ -18,6 +18,7 @@ import { CONTRACT_GUIDES } from "./learnContracts";
 import { CHECKED as COUNTRY_CHECKED, COUNTRY_GUIDES } from "./learnCountries";
 import { CHECKED as DERIV_CHECKED, DERIV_GUIDES } from "./learnDeriv";
 import { DERIV_MORE_GUIDES } from "./learnDerivMore";
+import { DERIV_SIGNUP_GUIDES, SIGNUP_CHECKED } from "./learnDerivSignup";
 import { MARKET_GUIDES } from "./learnMarkets";
 import { MINDSET_GUIDES } from "./learnMindset";
 import { PRACTICE_GUIDES } from "./learnPractice";
@@ -132,7 +133,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       title: "Use your Deriv account from FXNOD",
       text: "FXNOD is an independent terminal for your own Deriv account. You sign in on Deriv's page, your balance stays at Deriv, and you can trade by hand or run a bot. Start on the demo account.",
     },
-    guides: [...DERIV_GUIDES, ...DERIV_MORE_GUIDES],
+    guides: [...DERIV_SIGNUP_GUIDES, ...DERIV_GUIDES, ...DERIV_MORE_GUIDES],
   },
   {
     id: "deriv-by-country",
@@ -243,6 +244,10 @@ const DERIV_READ_ON = new Map<Guide, string>([
   ...[...DERIV_GUIDES, ...DERIV_MORE_GUIDES, ...BOT_MORE_GUIDES, ...CONTRACT_GUIDES, ...SYNTHETIC_GUIDES].map(
     (guide): [Guide, string] => [guide, DERIV_CHECKED],
   ),
+  ...DERIV_SIGNUP_GUIDES.map((guide): [Guide, string] => [
+    guide,
+    `${SIGNUP_CHECKED} (the sign-up steps) and ${DERIV_CHECKED} (the rest)`,
+  ]),
   ...COUNTRY_GUIDES.map((guide): [Guide, string] => [guide, COUNTRY_CHECKED]),
   ...CHOOSING_GUIDES.map((guide): [Guide, string] => [guide, CHOOSING_CHECKED]),
 ]);

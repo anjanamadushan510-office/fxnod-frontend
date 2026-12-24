@@ -3,9 +3,10 @@ import type { Route } from "next";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { DerivSignupBox } from "@/components/guides/DerivSignupBox";
 import { readMinutes, type Guide, type GuideBlock, type GuideCta, type GuideProvenance } from "@/content/guides";
 import { formatGuideDateIn, type GuideLabels } from "@/lib/locales";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { DERIV_SIGNUP_URL, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 /**
  * One guide, in whichever language it was written. The page for each
@@ -161,6 +162,9 @@ function Block({ block }: { block: GuideBlock }) {
 }
 
 export function GuideArticle({ guide, path, labels, cta, related, alternates = [], provenance }: Props) {
+  const signupBox = labels.derivSignup && (
+    <DerivSignupBox url={DERIV_SIGNUP_URL} text={labels.derivSignup} slug={guide.slug} language={labels.locale} />
+  );
   return (
     <div data-theme="dark" className="min-h-screen bg-bg text-ink font-sans antialiased flex flex-col">
       {structuredData(guide, path, labels, provenance).map((data) => (
@@ -218,6 +222,8 @@ export function GuideArticle({ guide, path, labels, cta, related, alternates = [
           <p className="text-lg sm:text-xl leading-relaxed text-zinc-100 border-l-2 border-gold pl-5 mb-10">
             {guide.answer}
           </p>
+
+          {guide.signupFirst && signupBox && <div className="mb-10">{signupBox}</div>}
 
           {guide.imageAlt ? (
             <figure className="mb-10">
@@ -295,6 +301,8 @@ export function GuideArticle({ guide, path, labels, cta, related, alternates = [
               {labels.getStarted}
             </Link>
           </section>
+
+          {!guide.signupFirst && signupBox}
 
           {related.length > 0 && (
             <section aria-labelledby="related-heading" className="mt-14">

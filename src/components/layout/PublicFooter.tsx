@@ -34,7 +34,7 @@ export function PublicFooter() {
         </nav>
         <p className="text-[11px] text-zinc-600 leading-relaxed max-w-3xl">
           &copy; {new Date().getFullYear()} FXNOD, operated by {COMPANY_LEGAL_NAME}. Trading involves risk and you can lose your entire stake. FXNOD is an
-          independent product and is not affiliated with Deriv, Bybit or Binance.
+          independent product and is not owned, operated or endorsed by Deriv, Bybit or Binance.
         </p>
       </div>
     </footer>

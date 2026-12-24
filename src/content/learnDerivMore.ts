@@ -432,6 +432,7 @@ export const DERIV_MORE_GUIDES: Guide[] = [
 
   {
     slug: "deriv-demo-account-explained",
+    signupFirst: true,
     title: "Deriv demo account: how to open, reset and use it well",
     description:
       "Every Deriv login has a free demo account with virtual funds. How to switch to it, reset the balance, and practise in a way that prepares you.",

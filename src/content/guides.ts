@@ -78,6 +78,8 @@ export interface Guide {
   faq: { q: string; a: string }[];
   /** Slugs of the guides to read next. */
   related: string[];
+  /** For readers about to open a Deriv account: the sign-up box follows the answer instead of the FAQ. */
+  signupFirst?: boolean;
   /** Replaces the section's call to action where a guide needs its own. */
   cta?: GuideCta;
 }
@@ -399,7 +401,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: "Is Trade Pilot the same as Deriv's own trading app?",
-        a: "No. Trade Pilot is a separate interface built by FXNOD. It places trades on your Deriv account through Deriv's API, so the contracts and prices come from Deriv, but FXNOD is an independent product and is not affiliated with Deriv.",
+        a: "No. Trade Pilot is a separate interface built by FXNOD. It places trades on your Deriv account through Deriv's API, so the contracts and prices come from Deriv, but FXNOD is an independent product and is not owned, operated or endorsed by Deriv.",
       },
       {
         q: "Do I need to deposit money into FXNOD to trade?",
@@ -514,7 +516,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: "Is Bot Forge the same as Deriv Bot?",
-        a: "No. Bot Forge is a separate bot builder made by FXNOD. It does not use Blockly blocks: you answer questions in plain language instead. The bot trades on your Deriv account through Deriv's API, but FXNOD is an independent product and is not affiliated with Deriv.",
+        a: "No. Bot Forge is a separate bot builder made by FXNOD. It does not use Blockly blocks: you answer questions in plain language instead. The bot trades on your Deriv account through Deriv's API, but FXNOD is an independent product and is not owned, operated or endorsed by Deriv.",
       },
       {
         q: "Does the bot keep running when I close my browser?",

@@ -100,6 +100,7 @@ export const BOT_GUIDES: Guide[] = [
 
   {
     slug: "how-to-start-automated-trading-on-deriv",
+    signupFirst: true,
     title: "How to start automated trading on Deriv",
     description:
       "Start automated trading on Deriv in six steps: open a demo account, pick a bot tool, build or choose a bot, set limits, test on demo, then go live small.",

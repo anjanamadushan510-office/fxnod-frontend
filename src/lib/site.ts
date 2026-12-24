@@ -17,6 +17,16 @@ export const COMPANY_LEGAL_NAME = "Sribees Lanka (Pvt) Ltd";
 /** The one public address for support, privacy and legal questions. */
 export const CONTACT_EMAIL = "business@fxnod.com";
 
+/**
+ * FXNOD's own Deriv partner link, for the public guides. A partner link is
+ * public by nature. While it is null no guide offers one.
+ *
+ * Signed-in pages do not use this: they ask referral-service, which may answer
+ * with the user's own partner. Its platform link (`deriv_affiliate_signup_url`
+ * in the backend's group_vars) must belong to the same partner account.
+ */
+export const DERIV_SIGNUP_URL: string | null = "https://t.deriv.link?t=HBJH2RSRSP4M";
+
 /** Hosts ending in this are deployment aliases and previews, never the site itself. */
 export const DEPLOYMENT_HOST_SUFFIX = ".vercel.app";
 

@@ -20,7 +20,7 @@ const DATE = "2026-11-10";
 const BIAS_NOTE = {
   type: "note" as const,
   title: "Who wrote this",
-  text: "FXNOD makes Bot Forge and Auto Hub, which appear on this page. We have tried to say plainly where another option is the better fit. FXNOD is an independent product and is not affiliated with Deriv.",
+  text: "FXNOD makes Bot Forge and Auto Hub, which appear on this page. We have tried to say plainly where another option is the better fit. FXNOD is an independent product and is not owned, operated or endorsed by Deriv.",
 };
 
 export const CHOOSING_GUIDES: Guide[] = [

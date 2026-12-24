@@ -129,7 +129,7 @@ export default function AboutPage() {
 
             <h2 className="font-display text-2xl font-semibold text-white pt-6">FXNOD and Deriv</h2>
             <p>
-              FXNOD is an independent product. It is not owned by, operated by or affiliated with Deriv, Bybit or
+              FXNOD is an independent product. It is not owned by, operated by or endorsed by Deriv, Bybit or
               Binance. It connects to Deriv through Deriv&apos;s public API with the permission you give on
               Deriv&apos;s own login page, so FXNOD never sees your Deriv password. Your trading balance stays in your
               Deriv account, and every contract is bought from and settled by Deriv.

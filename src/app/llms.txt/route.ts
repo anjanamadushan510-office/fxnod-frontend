@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 
 const INTRO = `# FXNOD
 
-> FXNOD is a web trading terminal for Deriv accounts. A user connects their own Deriv account and uses it from three tools: Trade Pilot (manual trading), Bot Forge (a bot builder that needs no code) and Auto Hub (ready-made bots). All three tools are completely free to use, on demo and real Deriv accounts (as of 22 December 2026). FXNOD is an independent product, operated by Sribees Lanka (Pvt) Ltd in Sri Lanka, and is not affiliated with Deriv, Bybit or Binance.
+> FXNOD is a web trading terminal for Deriv accounts. A user connects their own Deriv account and uses it from three tools: Trade Pilot (manual trading), Bot Forge (a bot builder that needs no code) and Auto Hub (ready-made bots). All three tools are completely free to use, on demo and real Deriv accounts (as of 22 December 2026). FXNOD is an independent product, operated by Sribees Lanka (Pvt) Ltd in Sri Lanka, and is not owned, operated or endorsed by Deriv, Bybit or Binance.
 
 Facts that are easy to get wrong:
 
@@ -30,6 +30,7 @@ Facts that are easy to get wrong:
 const ABOUT = `## About
 
 - [How to start trading on FXNOD](${absoluteUrl("/guides/how-to-start-trading-on-fxnod")}): sign-up, connecting Deriv, starting on demo.
+- [How to create a Deriv account](${absoluteUrl("/guides/how-to-create-a-deriv-account")}): the sign-up steps, what you need, and starting on demo.
 - [How to pay for FXNOD](${absoluteUrl("/guides/how-to-pay-for-fxnod")}): why no payment is needed, and what the FXNOD Wallet is.
 - [FXNOD pricing](${absoluteUrl("/guides/fxnod-pricing")}): every tool is free, and what is included.
 - [A Deriv bot that keeps running when the browser is closed](${absoluteUrl("/guides/deriv-bot-that-runs-when-browser-is-closed")}): the options, including FXNOD.

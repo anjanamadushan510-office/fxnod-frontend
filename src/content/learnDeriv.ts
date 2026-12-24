@@ -19,12 +19,13 @@ export const CHECKED = "9 October 2026";
 export const SOURCE_NOTE: GuideBlock = {
   type: "note",
   title: "Where this comes from",
-  text: `FXNOD is an independent product and is not affiliated with Deriv. The statements about Deriv on this page were checked against Deriv's own website on ${CHECKED}. Deriv can change its terms, limits and platforms at any time, and what applies to you depends on your country and the Deriv company your account is with. Confirm anything that matters on deriv.com before you act on it.`,
+  text: `FXNOD is an independent product and is not owned, operated or endorsed by Deriv. The statements about Deriv on this page were checked against Deriv's own website on ${CHECKED}. Deriv can change its terms, limits and platforms at any time, and what applies to you depends on your country and the Deriv company your account is with. Confirm anything that matters on deriv.com before you act on it.`,
 };
 
 export const DERIV_GUIDES: Guide[] = [
   {
     slug: "how-to-trade-on-deriv-for-beginners",
+    signupFirst: true,
     title: "How to trade on Deriv easily for beginners",
     description:
       "A beginner's route into Deriv: open a free account, stay on demo, learn one contract on one market, set limits, and only then make a small deposit.",
@@ -99,6 +100,7 @@ export const DERIV_GUIDES: Guide[] = [
 
   {
     slug: "can-you-use-deriv-without-depositing",
+    signupFirst: true,
     title: "Can you use Deriv without depositing money?",
     description:
       "Yes. A Deriv account is free to open and its demo account trades virtual funds. What you can and cannot do before you make a deposit.",
@@ -378,7 +380,7 @@ export const DERIV_GUIDES: Guide[] = [
       },
       {
         q: "Is FXNOD owned by Deriv?",
-        a: "No. FXNOD is an independent product. It connects to Deriv accounts through Deriv's API and is not affiliated with Deriv.",
+        a: "No. FXNOD is an independent product. It connects to Deriv accounts through Deriv's API and is not owned, operated or endorsed by Deriv.",
       },
       {
         q: "Which country is Deriv from?",

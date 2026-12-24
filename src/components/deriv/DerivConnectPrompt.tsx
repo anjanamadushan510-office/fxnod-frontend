@@ -42,7 +42,6 @@ export function DerivConnectPrompt({ compact = false, source = "inline" }: { com
         <p className={`mt-1 text-xs leading-relaxed text-ink-3 ${phoneHidden}`}>Create your account on Deriv first. Then return here and select “Connect my Deriv account”. Creating an account does not start a bot.</p>
         {url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => trackDerivPrompt("signup", window.location.pathname, source)} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-action-line px-4 text-sm font-medium text-ink hover:bg-surface-2 coarse:min-h-12">Create a Deriv account<ExternalLink size={15} /></a>
           : <button type="button" disabled={signup.isPending || signup.isFetching} onClick={() => void signup.refetch()} className="mt-4 min-h-10 w-full rounded-lg border border-line px-3 text-xs text-ink-2 disabled:opacity-50 coarse:min-h-12">{signup.isPending || signup.isFetching ? "Preparing your sign-up link…" : "Sign-up link unavailable · Retry"}</button>}
-        {url && <p className="mt-2 text-[11px] leading-relaxed text-ink-3">{signup.data?.source === "partner" ? "Your FXNOD partner’s referral link." : "FXNOD referral link."} A referral commission may be earned.</p>}
       </div>
     </div>
     <p className={`mt-4 text-xs text-ink-3 ${phoneHidden}`}>1. Create an account if needed <span aria-hidden>→</span> 2. Connect Deriv <span aria-hidden>→</span> 3. Review and start your bot</p>

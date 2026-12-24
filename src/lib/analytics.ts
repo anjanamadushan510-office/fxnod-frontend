@@ -118,6 +118,11 @@ export function trackGuideView(slug: string, language: string): void {
   track("guide_view", { guide_slug: slug, guide_language: language });
 }
 
+/** A guide's "Create a Deriv account" link was followed. Says nothing about whether an account was opened. */
+export function trackGuideDerivSignup(slug: string, language: string): void {
+  track("guide_deriv_signup_click", { guide_slug: slug, guide_language: language });
+}
+
 export function trackSignUp(): void {
   track("sign_up", { method: "email" });
 }
