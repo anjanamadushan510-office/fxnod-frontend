@@ -108,6 +108,21 @@ export function useStartDerivOAuth() {
     return begin(app.returnTo ?? currentPath(), app);
   }
 
+  /** Starts a failed attempt again, for the same app and the same way back. */
+  async function restart(returnTo: string, appKey: string | null) {
+    if (!appKey) return begin(returnTo);
+    setRedirecting(true);
+    try {
+      const { connections } = await derivListApps();
+      const app = connections.find((item) => item.app_key === appKey);
+      if (!app) throw new Error("Deriv app is not listed");
+      await begin(returnTo, { appKey: app.app_key, clientId: app.client_id, returnTo });
+    } catch {
+      setRedirecting(false);
+      toast.error("Couldn’t start Deriv sign-in", { description: "Please try again." });
+    }
+  }
+
   // Arriving from a deployment URL: the user already pressed Allow or Connect.
   // Continue on the host Deriv knows, where the callback can read this tab.
   useEffect(() => {
@@ -139,5 +154,5 @@ export function useStartDerivOAuth() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { start, startAppConsent, redirecting };
+  return { start, startAppConsent, restart, redirecting };
 }
