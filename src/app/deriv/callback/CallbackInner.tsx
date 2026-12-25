@@ -7,12 +7,16 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   derivExchangeAppCode,
   derivExchangeCode,
+  derivReportConnectFailure,
   getDerivListAppsQueryKey,
   useDerivLink,
 } from "@/services/api/endpoints/trading/trading";
 import { derivStatusKey } from "@/hooks/useDerivStatus";
 import { derivApi, type DerivAccount } from "@/services/tradingApi";
+import { trackDerivConnectFailed } from "@/lib/analytics";
+import { derivCallbackFailure } from "@/lib/derivCallback";
 import { safeInternalPath } from "@/lib/safePath";
+import { useStartDerivOAuth } from "@/hooks/useStartDerivOAuth";
 
 /** sessionStorage key written by whoever calls derivApi.authorize() before redirect. */
 export const DERIV_STATE_KEY = "deriv_link_state";
@@ -28,7 +32,7 @@ const PKCE_VERIFIER_KEY = "pkce_code_verifier";
 
 type Phase =
   | { name: "loading" }
-  | { name: "error"; message: string }
+  | { name: "error"; message: string; title?: string; reason?: string }
   | { name: "mobile_handoff"; appUrl: string }
   | {
       name: "pick";
@@ -50,6 +54,16 @@ function errorDetail(e: unknown): string | undefined {
   return (e as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
 }
 
+/**
+ * Leaves a trace of an attempt that ended here. Nothing else does: without a
+ * code there is no exchange request for the server to see.
+ */
+function reportFailure(reason: string, description?: string, appKey?: string | null) {
+  trackDerivConnectFailed(reason);
+  // The page has already told the user; a report that fails changes nothing for them.
+  derivReportConnectFailure({ reason, description, app_key: appKey || undefined }).catch(() => undefined);
+}
+
 export function CallbackInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -58,6 +72,7 @@ export function CallbackInner() {
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
   // Capture state once on mount — don't re-read on every render.
   const oauthStateRef = useRef<string | null>(null);
+  const { restart, redirecting } = useStartDerivOAuth();
 
   useEffect(() => {
     oauthStateRef.current = sessionStorage.getItem(DERIV_STATE_KEY);
@@ -84,6 +99,7 @@ export function CallbackInner() {
         return;
       }
 
+      reportFailure("session_missing");
       setPhase({
         name: "error",
         message:
@@ -91,12 +107,12 @@ export function CallbackInner() {
       });
       return;
     }
-    if (!code || stateParam !== oauthStateRef.current) {
-      setPhase({
-        name: "error",
-        message:
-          "Invalid authorization code or state. This can happen if you cancelled the authorisation — please try again.",
-      });
+    const failure = derivCallbackFailure(searchParams, oauthStateRef.current);
+    if (failure || !code) {
+      if (failure) {
+        reportFailure(failure.reason, failure.description, appKey);
+        setPhase({ name: "error", title: failure.title, message: failure.message, reason: failure.reason });
+      }
       return;
     }
     const redirectUri = window.location.origin + "/deriv/callback";
@@ -175,6 +191,14 @@ export function CallbackInner() {
     setTimeout(() => router.push(returnTo), 1800);
   }
 
+  /** Back through Deriv for the same thing, returning to the same place. */
+  function handleRetry() {
+    void restart(
+      safeReturnPath(sessionStorage.getItem(DERIV_RETURN_TO_KEY)),
+      sessionStorage.getItem(DERIV_APP_KEY),
+    );
+  }
+
   async function handleSelect(account: DerivAccount) {
     if (phase.name !== "pick") return;
     setPhase({ name: "linking" });
@@ -235,7 +259,13 @@ export function CallbackInner() {
   if (phase.name === "error") {
     return (
       <PageShell>
-        <ErrorCard message={phase.message} />
+        <ErrorCard
+          title={phase.title}
+          message={phase.message}
+          reason={phase.reason}
+          onRetry={handleRetry}
+          retrying={redirecting}
+        />
       </PageShell>
     );
   }
@@ -314,24 +344,45 @@ function LoadingCard({ label }: { label: string }) {
   );
 }
 
-function ErrorCard({ message }: { message: string }) {
+function ErrorCard({
+  title = "Something went wrong",
+  message,
+  reason,
+  onRetry,
+  retrying,
+}: {
+  title?: string;
+  message: string;
+  reason?: string;
+  onRetry: () => void;
+  retrying: boolean;
+}) {
   const isMismatch = message.includes("Sign in to Deriv with the account");
   return (
     <Card>
       <div className="flex flex-col gap-3">
         <h1 className="text-[17px] font-bold text-ink">
-          {isMismatch ? "Different Deriv account detected" : "Something went wrong"}
+          {isMismatch ? "Different Deriv account detected" : title}
         </h1>
         <p className="text-[13px] leading-relaxed text-ink-3">
           {isMismatch
             ? "Your browser is signed in with a different Deriv account. Please switch to the matching Deriv account in your browser, or select that account on FXNod."
             : message}
         </p>
-        <a
-          href="/options/dtrader"
-          className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-3 hover:text-gold transition-colors"
+        {reason && <p className="break-all font-mono text-[11px] text-ink-3">Reason: {reason}</p>}
+        <button
+          type="button"
+          onClick={onRetry}
+          disabled={retrying}
+          className="mt-1 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-action px-4 text-sm font-medium text-action-ink disabled:opacity-50 coarse:min-h-12"
         >
-          ← Back to trading
+          {retrying ? "Opening Deriv…" : "Try again"}
+        </button>
+        <a
+          href="/home"
+          className="inline-flex min-h-11 items-center justify-center text-[13px] font-semibold text-gold-3 transition-colors hover:text-gold"
+        >
+          Back to FXNOD
         </a>
       </div>
     </Card>

@@ -65,6 +65,7 @@ import type {
   DerivLinkResponse,
   DerivListAccountsParams,
   DerivOAuthClient200,
+  DerivOAuthFailureRequest,
   DerivSelectAccountRequest,
   DerivUnlink200,
   Error,
@@ -246,6 +247,71 @@ export const useDerivExchangeCode = <TError = ErrorType<Error | UnauthorizedResp
       > => {
 
       const mutationOptions = getDerivExchangeCodeMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    /**
+ * Records why the callback page could not continue, such as Deriv refusing the authorisation. Kept for support only; it changes nothing on the account. Never send the authorization code, state or verifier.
+ * @summary Report a Deriv connect attempt that returned no code
+ */
+export const derivReportConnectFailure = (
+    derivOAuthFailureRequest: BodyType<DerivOAuthFailureRequest>,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<void>(
+      {url: `/api/v1/deriv/oauth/failure`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: derivOAuthFailureRequest, signal
+    },
+      options);
+    }
+  
+
+
+export const getDerivReportConnectFailureMutationOptions = <TError = ErrorType<Error | UnauthorizedResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof derivReportConnectFailure>>, TError,{data: BodyType<DerivOAuthFailureRequest>}, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof derivReportConnectFailure>>, TError,{data: BodyType<DerivOAuthFailureRequest>}, TContext> => {
+
+const mutationKey = ['derivReportConnectFailure'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof derivReportConnectFailure>>, {data: BodyType<DerivOAuthFailureRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  derivReportConnectFailure(data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DerivReportConnectFailureMutationResult = NonNullable<Awaited<ReturnType<typeof derivReportConnectFailure>>>
+    export type DerivReportConnectFailureMutationBody = BodyType<DerivOAuthFailureRequest>
+    export type DerivReportConnectFailureMutationError = ErrorType<Error | UnauthorizedResponse>
+
+    /**
+ * @summary Report a Deriv connect attempt that returned no code
+ */
+export const useDerivReportConnectFailure = <TError = ErrorType<Error | UnauthorizedResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof derivReportConnectFailure>>, TError,{data: BodyType<DerivOAuthFailureRequest>}, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof derivReportConnectFailure>>,
+        TError,
+        {data: BodyType<DerivOAuthFailureRequest>},
+        TContext
+      > => {
+
+      const mutationOptions = getDerivReportConnectFailureMutationOptions(options);
 
       return useMutation(mutationOptions, queryClient);
     }

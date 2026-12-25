@@ -146,6 +146,7 @@ export * from './derivExchangeResponse';
 export * from './derivExchangeResponseAccountsItem';
 export * from './derivLinkRequest';
 export * from './derivLinkResponse';
+export * from './derivOAuthFailureRequest';
 export * from './derivLinkedAccount';
 export * from './derivListAccountsParams';
 export * from './derivLoginRequest';
